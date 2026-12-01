@@ -68,25 +68,64 @@
   });
   showChain(0);
 
-  /* ---------- Dua desa ---------- */
-  $("#villages").innerHTML = D.desa.map(d => `
-    <article class="village ${d.id} rv" data-id="${d.id}">
+  /* ---------- Dua desa + peta bercerita ---------- */
+  const steps = $("#villages");
+  steps.insertAdjacentHTML("beforeend", D.desa.map(d => `
+    <article class="step ${d.id}" data-step="${d.id}">
       <p class="role">${esc(d.peran)}</p>
       <h3>${esc(d.nama)}</h3>
-      <ul class="meta"><li>${esc(d.penduduk)}</li>${d.luas ? `<li>Luas ${esc(d.luas)}</li>` : ""}<li>Kec. Narmada</li></ul>
+      <ul class="meta"><li>${esc(d.penduduk)}</li>${d.luas ? `<li>Luas ${esc(d.luas)}</li>` : ""}</ul>
       <div class="vseg" role="group" aria-label="Tampilkan">
         <button aria-pressed="true" data-v="potensi">Potensi</button><button aria-pressed="false" data-v="isu">Tantangan</button>
       </div>
       <ul class="vlist">${d.potensi.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       <p class="arah">${esc(d.arah)}</p>
-      <a class="map" href="${esc(d.maps)}" target="_blank" rel="noopener">Lihat di Google Maps ↗</a>
-    </article>`).join("");
-  $("#villages").addEventListener("click", e => {
+      <a class="map-link" href="${esc(d.maps)}" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
+    </article>`).join(""));
+  steps.addEventListener("click", e => {
     const b = e.target.closest(".vseg button"); if (!b) return;
-    const card = b.closest(".village"), d = D.desa.find(x => x.id === card.dataset.id);
+    const card = b.closest(".step"), d = D.desa.find(x => x.id === card.dataset.step);
     $$(".vseg button", card).forEach(x => x.setAttribute("aria-pressed", x === b));
     $(".vlist", card).innerHTML = d[b.dataset.v].map(p => `<li class="fade">${esc(p)}</li>`).join("");
   });
+
+  const MATARAM = [-8.5833, 116.1167], NARMADA = [-8.5935, 116.2045];
+  let map = null; const pins = {};
+  const views = {
+    overview: { c: [-8.594, 116.19], z: 12, chip: "Koridor Mataram–Narmada" },
+    mekarsari: { c: D.desa[1].koordinat, z: 14, chip: "Desa Mekarsari · sentra pangan" },
+    keru: { c: D.desa[0].koordinat, z: 14, chip: "Desa Keru · basis produksi" }
+  };
+  let curView = "";
+  const goView = id => {
+    if (id === curView) return; curView = id;
+    $$(".step", steps).forEach(s => s.classList.toggle("on", s.dataset.step === id));
+    $("#mapChip").textContent = views[id].chip;
+    if (!map) return;
+    Object.entries(pins).forEach(([k, m]) => m.getElement()?.firstElementChild?.classList.toggle("off", id !== "overview" && k !== id));
+    reduce ? map.setView(views[id].c, views[id].z) : map.flyTo(views[id].c, views[id].z, { duration: 1.8 });
+  };
+  if (window.L) {
+    map = L.map("map", { scrollWheelZoom: false, zoomControl: false, attributionControl: true }).setView(views.overview.c, views.overview.z);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>', subdomains: "abcd", maxZoom: 19
+    }).addTo(map);
+    L.polyline([MATARAM, D.desa[1].koordinat, NARMADA, D.desa[0].koordinat], { color: "#B86226", weight: 4, opacity: .9, className: "corridor" }).addTo(map);
+    [["Kota Mataram", MATARAM], ["Narmada", NARMADA]].forEach(([n, c]) =>
+      L.circleMarker(c, { radius: 5, color: "#12233F", weight: 2, fillColor: "#FFEFAE", fillOpacity: 1 }).bindTooltip(n, { permanent: true, direction: "top", className: "kota", offset: [0, -6] }).addTo(map));
+    D.desa.forEach(d => {
+      pins[d.id] = L.marker(d.koordinat, { icon: L.divIcon({ className: "", html: `<div class="pin ${d.id}"></div>`, iconSize: [22, 22], iconAnchor: [11, 11] }), title: d.nama })
+        .bindTooltip("Desa " + d.nama, { permanent: true, direction: "right", className: "lbl", offset: [14, 0] })
+        .on("click", () => $(`.step[data-step="${d.id}"]`).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }))
+        .addTo(map);
+    });
+    $("#zIn").onclick = () => map.zoomIn(); $("#zOut").onclick = () => map.zoomOut();
+  } else {
+    $("#map").innerHTML = '<p class="map-fallback">Peta belum dapat dimuat. Periksa koneksi internet.</p>';
+  }
+  goView("overview");
+  const stepIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) goView(e.target.dataset.step); }), { rootMargin: "-45% 0px -45% 0px" });
+  $$(".step", steps).forEach(s => stepIO.observe(s));
 
   /* ---------- Alur 7 minggu ---------- */
   const start = new Date(D.unit.mulai), now = new Date();
@@ -100,46 +139,51 @@
     </li>`).join("");
   $("#weeks").innerHTML = Array.from({ length: 7 }, (_, i) => `<span data-w="M${i + 1}" class="${week > i + 1 || week > 7 ? "done" : ""}"></span>`).join("");
 
-  /* ---------- Program kerja ---------- */
+  /* ---------- Program kerja per klaster ---------- */
   const K = Object.keys(D.klaster);
-  let fK = "Semua", fD = "all", fQ = "";
-  $("#progCount").textContent = D.program.length;
-  $("#kTabs").innerHTML = ["Semua", ...K].map((k, i) =>
-    `<button role="tab" aria-selected="${i === 0}" data-k="${k}">${k === "Semua" ? "Semua" : esc(k)} <small>${k === "Semua" ? D.program.length : D.program.filter(p => p.klaster === k).length}</small></button>`).join("");
-  const cards = $("#cards");
-  cards.innerHTML = D.program.map((p, i) => `
-    <button class="card" data-k="${esc(p.klaster)}" data-i="${i}" aria-haspopup="dialog">
-      <span class="row"><span class="kl">${esc(p.klaster)}${p.lintas.length ? " + lintas klaster" : ""}</span><span class="desa-chip">${esc(p.desa)}</span></span>
-      <span class="h">${esc(p.kode)}</span>
-      <span class="nm">${esc(p.nama)}</span>
-      <span class="tx">${esc(p.teks)}</span>
-      <span class="sdgs">${p.sdg.map(n => `<span class="sdg">SDG ${n}</span>`).join("")}</span>
-    </button>`).join("");
-  const filter = () => {
-    let n = 0;
-    $$(".card", cards).forEach(c => {
-      const p = D.program[+c.dataset.i];
-      const okK = fK === "Semua" || p.klaster === fK;
-      const okD = fD === "all" || p.desa.includes(fD);
-      const hay = (p.kode + " " + p.nama + " " + p.teks + " " + p.kegiatan.join(" ") + " " + p.sasaran).toLowerCase();
-      const ok = okK && okD && (!fQ || hay.includes(fQ));
-      c.hidden = !ok; if (ok) n++;
-    });
-    $("#empty").hidden = n > 0;
+  const kWarna = { Saintek: "#1f5fa8", Soshum: "#b86226", Agro: "#1f7a5a", Medika: "#c8203f" };
+  const kIntro = {
+    Saintek: "Pemetaan, data, dan sistem informasi yang bisa terus dipakai desa.",
+    Soshum: "Usaha warga, literasi, dan kesiapan kerja generasi muda.",
+    Agro: "Ternak sehat, limbah jadi berguna, dan kelapa bernilai tambah.",
+    Medika: "Skrining, edukasi obat dan gizi, serta kesehatan remaja."
   };
-  $("#kTabs").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    $$("#kTabs button").forEach(x => x.setAttribute("aria-selected", x === b)); fK = b.dataset.k; filter();
+  const cardHTML = p => {
+    const i = D.program.indexOf(p);
+    return `<button class="card" data-k="${esc(p.klaster)}" data-i="${i}" aria-haspopup="dialog">
+      <span class="row"><span class="kl">${esc(p.klaster)}${p.lintas.length ? " + lintas klaster" : ""}</span><span class="desa-chip">${esc(p.desa)}</span></span>
+      <span class="h">${esc(p.kode)}</span><span class="nm">${esc(p.nama)}</span><span class="tx">${esc(p.teks)}</span>
+      <span class="sdgs">${p.sdg.map(n => `<span class="sdg">SDG ${n}</span>`).join("")}</span></button>`;
+  };
+  $("#kTabs").innerHTML = K.map((k, i) => `<button class="ktab" role="tab" data-k="${k}" style="--k:${kWarna[k]}" aria-selected="${i === 0}"><b>${esc(k)}</b><small>${D.program.filter(p => p.klaster === k).length} program</small></button>`).join("");
+  const showK = k => {
+    $$(".ktab").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
+    const list = D.program.filter(p => p.klaster === k), feat = list.filter(p => p.unggulan), rest = list.filter(p => !p.unggulan);
+    const panel = $("#kPanel"); panel.style.setProperty("--k", kWarna[k]); panel.dataset.k = k;
+    panel.innerHTML = `<div class="kintro fade"><h3>${esc(D.klaster[k])}</h3><p>${esc(kIntro[k])}</p></div>
+      <div class="feat fade">${feat.map(cardHTML).join("")}</div>
+      ${rest.length ? `<div class="others"><p>Program lain di klaster ${esc(k)}</p><div class="chips">${rest.map(p => `<button class="chip" data-i="${D.program.indexOf(p)}" style="--k:${kWarna[k]}">${esc(p.kode)}</button>`).join("")}</div></div>` : ""}`;
+  };
+  $("#kTabs").addEventListener("click", e => { const b = e.target.closest(".ktab"); if (b) showK(b.dataset.k); });
+  showK(K[0]);
+
+  // Penjelajah SDGs
+  const sdgNama = { 1: "Tanpa Kemiskinan", 2: "Tanpa Kelaparan", 3: "Kehidupan Sehat dan Sejahtera", 4: "Pendidikan Berkualitas", 5: "Kesetaraan Gender", 6: "Air Bersih dan Sanitasi", 8: "Pekerjaan Layak dan Pertumbuhan Ekonomi", 9: "Industri, Inovasi, dan Infrastruktur", 10: "Berkurangnya Kesenjangan", 12: "Konsumsi dan Produksi Bertanggung Jawab", 13: "Penanganan Perubahan Iklim", 14: "Ekosistem Lautan", 15: "Ekosistem Daratan", 16: "Perdamaian, Keadilan, Kelembagaan", 17: "Kemitraan untuk Tujuan" };
+  const sdgWarna = { 1: "#E5243B", 2: "#DDA63A", 3: "#4C9F38", 4: "#C5192D", 5: "#FF3A21", 6: "#26BDE2", 8: "#A21942", 9: "#FD6925", 10: "#DD1367", 12: "#BF8B2E", 13: "#3F7E44", 14: "#0A97D9", 15: "#56C02B", 16: "#00689D", 17: "#19486A" };
+  const used = [...new Set(D.program.flatMap(p => p.sdg))].sort((a, b) => a - b);
+  $("#sdgGrid").innerHTML = used.map(n => `<button class="sdg-b" aria-pressed="false" data-n="${n}" style="--c:${sdgWarna[n] || "#12233F"}" title="SDG ${n}: ${esc(sdgNama[n] || "")}">${n}</button>`).join("");
+  $("#sdgGrid").addEventListener("click", e => {
+    const b = e.target.closest(".sdg-b"); if (!b) return;
+    const on = b.getAttribute("aria-pressed") !== "true";
+    $$(".sdg-b").forEach(x => x.setAttribute("aria-pressed", on && x === b));
+    if (!on) { $("#sdgOut").innerHTML = ""; return; }
+    const n = +b.dataset.n, list = D.program.filter(p => p.sdg.includes(n));
+    $("#sdgOut").innerHTML = `<p class="t fade">SDG ${n} · ${esc(sdgNama[n] || "")} · ${list.length} program</p><div class="chips fade">${list.map(p => `<button class="chip" data-i="${D.program.indexOf(p)}" style="--k:${kWarna[p.klaster]}">${esc(p.kode)}</button>`).join("")}</div>`;
   });
-  $("#dFilter").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    $$("#dFilter button").forEach(x => x.setAttribute("aria-pressed", x === b)); fD = b.dataset.d; filter();
-  });
-  $("#q").addEventListener("input", e => { fQ = e.target.value.trim().toLowerCase(); filter(); });
 
   /* ---------- Laci detail ---------- */
   const drawer = $("#drawer"), scrim = $("#scrim"); let lastFocus = null, curIdx = 0;
-  const visibleIdx = () => $$(".card:not([hidden])", cards).map(c => +c.dataset.i);
+  let drawerList = [];
   const renderDrawer = i => {
     curIdx = i; const p = D.program[i];
     $("#dBody").innerHTML = `
@@ -163,11 +207,16 @@
     drawer.classList.remove("on"); scrim.classList.remove("on"); document.body.classList.remove("lock");
     setTimeout(() => { drawer.hidden = scrim.hidden = true; }, 380); lastFocus?.focus();
   };
-  cards.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDrawer(+c.dataset.i); });
+  $("#program").addEventListener("click", e => {
+    const c = e.target.closest(".card, .chip"); if (!c || c.dataset.i == null) return;
+    const p = D.program[+c.dataset.i];
+    drawerList = D.program.map((x, i) => i).filter(i => D.program[i].klaster === p.klaster);
+    openDrawer(+c.dataset.i);
+  });
   $("#dClose").onclick = closeDrawer; scrim.onclick = closeDrawer;
   drawer.addEventListener("click", e => {
     const b = e.target.closest("[data-step]"); if (!b) return;
-    const list = visibleIdx(), pos = list.indexOf(curIdx);
+    const list = drawerList.length ? drawerList : D.program.map((x, i) => i), pos = list.indexOf(curIdx);
     renderDrawer(list[(pos + +b.dataset.step + list.length) % list.length]);
   });
   addEventListener("keydown", e => {
@@ -190,14 +239,25 @@
   /* ---------- Tim ---------- */
   const T = D.tim;
   $("#timSub").textContent = `${T.length} anggota sudah bergabung dari target sekitar ${D.targetAnggota} orang, berasal dari ${new Set(T.map(m => m.fak)).size} fakultas berbeda. Foto yang belum ada akan menyusul.`;
-  $("#dpl").innerHTML = `<span class="av">${D.dpl.foto ? `<img src="${esc(D.dpl.foto)}" alt="">` : esc(initials(D.dpl.nama.replace(/^Dr\. Ir\. /, "")))}</span>
-    <span><small>${esc(D.dpl.peran)}</small><b>${esc(D.dpl.nama)}</b><span>${esc(D.dpl.asal)}</span></span>`;
+  const dp = D.dpl;
+  const dTabs = { profil: `<p>${esc(dp.bio)}</p>`, fokus: `<div class="tags">${dp.fokus.map(f => `<span>${esc(f)}</span>`).join("")}</div>`,
+    pengabdian: `<div class="pg">${dp.pengabdian.map(x => `<div><b>${esc(x.judul)}</b>${esc(x.teks)}</div>`).join("")}</div>`, relevansi: `<p>${esc(dp.relevansi)}</p>` };
+  const dLabel = { profil: "Profil", fokus: "Fokus riset", pengabdian: "Pengabdian", relevansi: "Untuk Narmada" };
+  $("#dpl").innerHTML = `<span class="av">${dp.foto ? `<img src="${esc(dp.foto)}" alt="Foto ${esc(dp.nama)}">` : esc(initials(dp.nama.replace(/^Dr\. Ir\. /, "")))}</span>
+    <div><small>${esc(dp.peran)}</small><b>${esc(dp.nama)}</b><span>${esc(dp.asal)}</span>
+    <div class="dtabs" role="group" aria-label="Tentang DPL">${Object.keys(dTabs).map((k, i) => `<button aria-pressed="${i === 0}" data-t="${k}">${dLabel[k]}</button>`).join("")}</div>
+    <div class="dbody" id="dBodyDpl">${dTabs.profil}</div></div>`;
+  $("#dpl").addEventListener("click", e => {
+    const b = e.target.closest(".dtabs button"); if (!b) return;
+    $$(".dtabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("#dBodyDpl").innerHTML = `<div class="fade">${dTabs[b.dataset.t]}</div>`;
+  });
   $("#tTabs").innerHTML = ["Semua", ...K].map((k, i) =>
     `<button role="tab" aria-selected="${i === 0}" data-k="${k}">${esc(k)} <small>${k === "Semua" ? T.length : T.filter(m => m.klaster === k).length}</small></button>`).join("");
   const ghosts = Math.max(0, D.targetAnggota - T.length);
   $("#team").innerHTML = T.map(m => `
-    <figure class="mem rv" data-k="${esc(m.klaster)}" style="margin:0">
-      <div class="ph">${m.foto ? `<img src="${esc(m.foto)}" alt="Foto ${esc(m.nama)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span class="ini" aria-hidden="true">${esc(initials(m.nama))}</span><span class="div">${esc(m.divisi)}</span></div>
+    <figure class="mem rv" data-k="${esc(m.klaster)}" style="margin:0;--k:${({Saintek:"#1f5fa8",Soshum:"#b86226",Agro:"#1f7a5a",Medika:"#c8203f"})[m.klaster]}" tabindex="0">
+      <div class="ph">${m.foto ? `<img src="${esc(m.foto)}" alt="Foto ${esc(m.nama)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span class="ini" aria-hidden="true">${esc(initials(m.nama))}</span><span class="div">${esc(m.divisi)}</span><span class="back"><b>${esc(m.divisi)}</b><span>${esc(m.fak)}</span><span>Klaster ${esc(m.klaster)}</span></span></div>
       <figcaption><b>${esc(m.nama)}</b><small>${esc(m.prodi)} · <i>${esc(m.klaster)}</i></small></figcaption>
     </figure>`).join("") + Array.from({ length: ghosts }, () =>
     `<figure class="mem ghost rv" data-k="ghost" style="margin:0"><div class="ph"><span>Anggota baru menyusul</span></div></figure>`).join("");
@@ -223,6 +283,42 @@
     try { await navigator.clipboard.writeText(u.email); toast("Alamat surel disalin"); }
     catch { location.href = "mailto:" + u.email; }
   };
+
+  /* ---------- Kemitraan ---------- */
+  const M = D.mitra, rp = n => "Rp" + n.toLocaleString("id-ID");
+  const tWarna = ["#D08B5B", "#C9CED6", "#E6C35C", "#B9D3D6", "#9FE3F0"];
+  const aWarna = ["#5B8FD6", "#E89C66", "#5DBB8E", "#E8607C", "#FFEFAE"], aNama = ["Saintek", "Soshum", "Agro", "Medika", "Narmada Festival"];
+  $("#benefits").innerHTML = M.manfaat.map((m, i) => `<div class="benefit rv"><span class="n">${i + 1}</span><b>${esc(m.judul)}</b><p>${esc(m.teks)}</p></div>`).join("");
+  $("#tierTabs").innerHTML = M.paket.map((p, i) => `<button role="tab" aria-selected="${i === 2}" data-i="${i}" style="--t:${tWarna[i]}">${esc(p.nama)}</button>`).join("");
+  const showTier = i => {
+    const p = M.paket[i];
+    $$("#tierTabs button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+    const from = parseInt($("#tierVal").dataset.v || "0"), t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 600); $("#tierVal").textContent = rp(Math.round(from + (p.nilai - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    $("#tierVal").dataset.v = p.nilai; reduce ? $("#tierVal").textContent = rp(p.nilai) : requestAnimationFrame(step);
+    const tot = p.alokasi.reduce((a, b) => a + b, 0);
+    $("#allocBar").innerHTML = p.alokasi.map((v, k) => `<i style="width:${v / tot * 100}%;background:${aWarna[k]}"></i>`).join("");
+    $("#alloc").innerHTML = p.alokasi.map((v, k) => `<li><i style="background:${aWarna[k]}"></i><span>${aNama[k]}</span><span>${rp(v)}</span></li>`).join("");
+    $("#perks").innerHTML = M.benefit.map(([n, v]) => `<li class="${v[i] ? "" : "no"}"><span>${esc(n)}</span><em>${esc(v[i] || "–")}</em></li>`).join("");
+  };
+  $("#tierTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showTier(+b.dataset.i); });
+  showTier(2);
+  $("#inkind").innerHTML = M.inkind.map(x => `<li>${esc(x)}</li>`).join("");
+  $("#flow").innerHTML = M.langkah.map(x => `<li><b>${esc(x.judul)}</b>${esc(x.teks)}</li>`).join("");
+  $("#mitraMail").href = `mailto:${D.unit.email}?subject=${encodeURIComponent("Permintaan proposal kemitraan Nirmala Narmada 2027")}`;
+
+  /* ---------- Kartu anggota: ketuk untuk detail ---------- */
+  $("#team").addEventListener("click", e => { const m = e.target.closest(".mem:not(.ghost)"); if (m) m.classList.toggle("flip"); });
+  $("#team").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".mem")) { e.preventDefault(); e.target.classList.toggle("flip"); } });
+
+  /* ---------- Tombol ke atas ---------- */
+  document.body.insertAdjacentHTML("beforeend", `<button class="totop" id="toTop" aria-label="Kembali ke atas"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" stroke="rgba(18,35,63,.12)"/><circle id="ring" cx="26" cy="26" r="23" stroke="#B86226" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><span>↑</span></button>`);
+  const toTop = $("#toTop"), ring = $("#ring");
+  addEventListener("scroll", () => {
+    const k = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    ring.style.strokeDashoffset = 144.5 * (1 - k); toTop.classList.toggle("on", scrollY > innerHeight);
+  }, { passive: true });
+  toTop.onclick = () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 
   /* ---------- Muncul saat digulir ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });

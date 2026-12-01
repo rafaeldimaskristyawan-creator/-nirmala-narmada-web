@@ -1,4 +1,4 @@
-# Website Nirmala Narmada (versi 2)
+# Website Nirmala Narmada (versi 3)
 
 Website tim KKN-PPM UGM Periode II 2027 Nirmala Narmada, Desa Keru dan Desa Mekarsari, Kecamatan Narmada, Lombok Barat.
 
@@ -20,7 +20,10 @@ vercel.json           pengaturan Vercel
 - **Anggota baru**: tambah satu baris di bagian `tim`. Kolom `drive` diisi ID foto di Google Drive (bagian setelah `/d/` pada link foto). Kosongkan kalau belum ada foto, nanti tampil inisial.
 - **Target jumlah anggota**: ubah `targetAnggota` (sekarang 25). Kotak "Anggota baru menyusul" otomatis berkurang.
 - **Program kerja**: masih tentatif. Ubah, tambah, atau hapus di bagian `program`.
-- **Foto DPL**: isi `dpl.foto` dengan link gambar.
+- **Foto dan profil DPL**: isi `dpl.foto`, dan tambahkan penelitian/pengabdian di Lombok pada `dpl.pengabdian`.
+- **Kemitraan**: paket, alokasi dana, dan benefit ada di bagian `mitra`.
+- **Program unggulan per klaster**: program bertanda `unggulan: true` tampil sebagai kartu besar (3 per klaster), sisanya tampil sebagai tombol kecil.
+- **Titik desa di peta**: ubah `koordinat` pada bagian `desa` dengan titik kantor desa dari Google Maps.
 
 Hati-hati saat mengedit: jangan sampai tanda kutip `"`, koma `,`, atau kurung `{ }` terhapus.
 

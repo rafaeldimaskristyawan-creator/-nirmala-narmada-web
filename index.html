@@ -16,22 +16,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#utama">Lewati ke isi</a>
 
   <header class="top" id="top">
-    <a href="#beranda" class="logo" aria-label="Nirmala Narmada, kembali ke awal">
-      <img src="assets/img/emblem.webp" alt="" width="40" height="41">
-      <span><b>Nirmala Narmada</b><small>KKN-PPM UGM 2027</small></span>
-    </a>
+    <a href="#beranda" class="logo" aria-label="Nirmala Narmada, kembali ke awal"><span class="lockup"><img src="assets/img/emblem.webp" alt="" width="682" height="702"><span class="wm"><b>Nirmala</b><b>Narmada</b></span></span></a>
     <nav class="nav" id="nav" aria-label="Navigasi utama">
       <a href="#rantai">Rantai Nilai</a>
       <a href="#desa">Desa</a>
       <a href="#alur">Alur</a>
       <a href="#program">Program</a>
       <a href="#festival">Festival</a>
+      <a href="#mitra">Mitra</a>
       <a href="#tim">Tim</a>
     </nav>
     <a href="#kontak" class="btn btn-ink sm hide-m">Hubungi kami</a>
@@ -42,7 +41,7 @@
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-in">
       <a href="#rantai">Rantai Nilai</a><a href="#desa">Dua Desa</a><a href="#alur">Alur 7 Minggu</a>
-      <a href="#program">Program Kerja</a><a href="#festival">Narmada Festival</a><a href="#tim">Tim</a><a href="#kontak">Hubungi kami</a>
+      <a href="#program">Program Kerja</a><a href="#festival">Narmada Festival</a><a href="#mitra">Jadi Mitra</a><a href="#tim">Tim</a><a href="#kontak">Hubungi kami</a>
     </div>
   </div>
 
@@ -88,15 +87,31 @@
       </div>
     </section>
 
-    <!-- DUA DESA -->
+    <!-- DUA DESA + PETA -->
     <section class="band" id="desa">
       <div class="wrap">
         <div class="head">
           <p class="label">Lokasi</p>
           <h2>Dua desa yang saling melengkapi.</h2>
-          <p class="sub">Kecil di peta, besar potensinya. Angka berikut berasal dari Profil Desa 2025 yang diolah Bapperida Lombok Barat.</p>
+          <p class="sub">Gulir pelan-pelan. Peta akan terbang dari Kota Mataram ke Mekarsari, lalu ke Keru. Angka berasal dari Profil Desa 2025 yang diolah Bapperida Lombok Barat.</p>
         </div>
-        <div class="villages" id="villages"></div>
+        <div class="story">
+          <div class="map-col">
+            <div class="map-box">
+              <div id="map" class="map" role="region" aria-label="Peta lokasi desa"></div>
+              <div class="map-chip" id="mapChip">Koridor Mataram–Narmada</div>
+              <div class="map-zoom"><button id="zIn" aria-label="Perbesar peta">+</button><button id="zOut" aria-label="Perkecil peta">−</button></div>
+            </div>
+            <p class="note">Titik desa bersifat indikatif, bukan batas wilayah resmi.</p>
+          </div>
+          <div class="steps" id="villages">
+            <article class="step intro" data-step="overview">
+              <p class="role">Koridor</p>
+              <h3>Mataram → Narmada</h3>
+              <p>Narmada adalah penyangga Kota Mataram yang tumbuh cepat sebagai kawasan permukiman, perdagangan, dan jasa, tetapi tetap bertumpu pada sawah beririgasi dan usaha rumah tangga. Garis emas di peta menandai koridor yang kami hubungkan.</p>
+            </article>
+          </div>
+        </div>
         <p class="note">Sumber: Bapperida Kabupaten Lombok Barat (2026), lampiran surat penempatan, diolah dari Profil Desa 2025.</p>
       </div>
     </section>
@@ -119,20 +134,16 @@
       <div class="wrap">
         <div class="head">
           <p class="label">Program kerja <span class="pill">Tentatif</span></p>
-          <h2><span id="progCount">30</span> program dari empat klaster.</h2>
-          <p class="sub">Daftar ini masih rancangan dan bisa berubah setelah survei serta diskusi bersama warga. Ketuk kartu untuk membaca rinciannya.</p>
+          <h2>Empat klaster, satu arah.</h2>
+          <p class="sub">Kami tampilkan tiga program utama tiap klaster. Program lain ada di bawahnya, tinggal ketuk untuk membaca rinciannya.</p>
         </div>
-        <div class="tools">
-          <div class="tabs" id="kTabs" role="tablist" aria-label="Pilih klaster"></div>
-          <div class="tools-r">
-            <div class="seg" id="dFilter" role="group" aria-label="Pilih desa">
-              <button aria-pressed="true" data-d="all">Semua desa</button><button aria-pressed="false" data-d="Keru">Keru</button><button aria-pressed="false" data-d="Mekarsari">Mekarsari</button>
-            </div>
-            <label class="search"><span class="sr">Cari program</span><input id="q" type="search" placeholder="Cari program, misal: gizi"></label>
-          </div>
+        <div class="ktabs" id="kTabs" role="tablist" aria-label="Pilih klaster"></div>
+        <div class="kpanel" id="kPanel" role="tabpanel"></div>
+        <div class="sdg-x">
+          <p class="mini">Atau telusuri lewat tujuan SDGs. Ketuk angka untuk melihat program yang berkontribusi.</p>
+          <div class="sdg-grid" id="sdgGrid"></div>
+          <div class="sdg-out" id="sdgOut" aria-live="polite"></div>
         </div>
-        <div class="cards" id="cards"></div>
-        <p class="empty" id="empty" hidden>Belum ada program yang cocok. Coba kata lain.</p>
       </div>
     </section>
 
@@ -148,6 +159,39 @@
           <div class="countdown light" id="festCount"></div>
         </div>
         <ul class="segments" id="segments"></ul>
+      </div>
+    </section>
+
+    <!-- MITRA -->
+    <section class="band mitra" id="mitra">
+      <div class="wrap">
+        <div class="mitra-hero">
+          <p class="open"><span class="dot"></span>Terbuka untuk kemitraan 2027</p>
+          <h2>Tumbuhkan desa bersama kami.</h2>
+          <p class="sub">Dukungan mitra dipakai langsung untuk sarana program kerja dan Narmada Festival. Pilih paket di bawah untuk melihat ke mana dana mengalir dan apa yang mitra dapatkan.</p>
+          <div class="cta center"><a class="btn btn-jingga" id="mitraMail" href="#">Minta proposal lengkap</a><a class="btn btn-line" href="#kontak">Hubungi tim</a></div>
+        </div>
+        <div class="benefits" id="benefits"></div>
+        <div class="tier">
+          <div class="tier-tabs" id="tierTabs" role="tablist" aria-label="Pilih paket kemitraan"></div>
+          <div class="tier-body">
+            <div class="tier-money">
+              <small>Nilai paket</small>
+              <b id="tierVal">Rp5.000.000</b>
+              <div class="alloc-bar" id="allocBar" aria-hidden="true"></div>
+              <ul class="alloc" id="alloc"></ul>
+            </div>
+            <div class="tier-perks">
+              <small>Yang mitra dapatkan</small>
+              <ul class="perks" id="perks"></ul>
+              <p class="mini">S, M, L, XL menunjukkan ukuran logo atau porsi tampil.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mitra-more">
+          <div class="inkind"><h3>Dukungan non-tunai</h3><ul id="inkind"></ul></div>
+          <div class="flow"><h3>Alur kerja sama</h3><ol id="flow"></ol></div>
+        </div>
       </div>
     </section>
 
@@ -171,7 +215,7 @@
     <div class="ribbon thin" aria-hidden="true"></div>
     <div class="wrap foot-in">
       <div>
-        <img src="assets/img/emblem.webp" alt="" width="88" height="91" class="foot-emblem">
+        <span class="lockup big" aria-label="Nirmala Narmada"><img src="assets/img/emblem.webp" alt="" width="682" height="702"><span class="wm"><b>Nirmala</b><b>Narmada</b><small>KKN-PPM UGM Periode II 2027</small></span></span>
         <h2>Mari tumbuh bersama.</h2>
         <p class="sub">Terbuka untuk kolaborasi program, sponsorship Narmada Festival, dan liputan. Kirim pesan, kami balas secepatnya.</p>
       </div>
@@ -193,6 +237,7 @@
   <div class="toast" id="toast" role="status" hidden></div>
 
   <script src="js/data.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

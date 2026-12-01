@@ -31,7 +31,15 @@ window.NN = {
     nama: "Dr. Ir. Aji Praba Baskara, S.Pt., IPM",
     peran: "Dosen Pembimbing Lapangan",
     asal: "Fakultas Peternakan UGM · Departemen Nutrisi dan Makanan Ternak",
-    foto: ""
+    foto: "", // isi link foto beliau, misal "assets/img/dpl.webp"
+    bio: "Dosen Fakultas Peternakan UGM dengan keahlian nutrisi dan makanan ternak (Animal Nutrition and Feed Science). Penelitiannya berfokus pada peningkatan kualitas nutrisi, efisiensi pakan, dan pemanfaatan bahan baku lokal untuk produktivitas ternak.",
+    fokus: ["Pakan alternatif", "Bahan alami sebagai imbuhan pakan", "Efisiensi nutrisi unggas", "Kemandirian pakan berbasis potensi lokal"],
+    pengabdian: [
+      { judul: "Swasembada pakan di Kabupaten Sleman", teks: "Memimpin program pemanfaatan limbah peternakan sebagai pupuk untuk menjamin ketersediaan hijauan pakan ternak." }
+      // Tambahkan penelitian atau pengabdian di Lombok di sini, contoh:
+      // { judul: "Judul penelitian di Lombok", teks: "Ringkasan satu kalimat." }
+    ],
+    relevansi: "Keahlian beliau sejalan dengan arah program di Narmada: penguatan peternakan, pakan dari limbah pertanian, serta integrasi pertanian dan peternakan untuk kemandirian ekonomi desa."
   },
 
   // Tiga simpul rantai nilai: hulu, olahan, pasar
@@ -55,7 +63,7 @@ window.NN = {
 
   desa: [
     {
-      id: "keru", nama: "Keru",
+      id: "keru", nama: "Keru", koordinat: [-8.586, 116.262],
       peran: "Basis produksi padi, kelapa, dan ternak kecil",
       penduduk: "5.694 jiwa · 1.809 KK",
       luas: null,
@@ -65,7 +73,7 @@ window.NN = {
       maps: "https://www.google.com/maps/search/Desa+Keru+Narmada+Lombok+Barat"
     },
     {
-      id: "mekarsari", nama: "Mekarsari",
+      id: "mekarsari", nama: "Mekarsari", koordinat: [-8.6025, 116.152],
       peran: "Sentra industri pangan rumah tangga",
       penduduk: "2.252 jiwa",
       luas: "97,53 ha",
@@ -104,11 +112,11 @@ window.NN = {
       teks: "Mempertemukan pemuda yang belum bekerja dengan kebutuhan tenaga kerja di industri pangan rumahan.",
       kegiatan: ["Pendataan pemuda dan kebutuhan industri", "Database dan peta peluang kerja", "Pelatihan keterampilan dasar", "Temu pemadanan dengan pelaku usaha"],
       sasaran: "Pemuda Mekarsari, pelaku industri pangan, pemerintah desa" },
-    { kode: "SIPANDU", nama: "Sistem Pemantauan Data Gizi Posyandu", klaster: "Saintek", lintas: ["Medika"], desa: "Mekarsari", sdg: [2, 3],
+    { unggulan: true, kode: "SIPANDU", nama: "Sistem Pemantauan Data Gizi Posyandu", klaster: "Saintek", lintas: ["Medika"], desa: "Mekarsari", sdg: [2, 3],
       teks: "Alat sederhana yang mengolah data timbang posyandu menjadi status gizi balita dan daftar tindak lanjut bulanan untuk kader.",
       kegiatan: ["Pemetaan alur kerja kader", "Validasi data bersama puskesmas", "Uji coba satu siklus penimbangan", "Pelatihan kader dan SOP"],
       sasaran: "±192 balita dan kader posyandu Mekarsari" },
-    { kode: "SIAP Edar", nama: "Standar, Izin, dan Administrasi Pangan Layak Edar", klaster: "Saintek", lintas: ["Soshum", "Agro", "Medika"], desa: "Mekarsari", sdg: [8, 12],
+    { unggulan: true, kode: "SIAP Edar", nama: "Standar, Izin, dan Administrasi Pangan Layak Edar", klaster: "Saintek", lintas: ["Soshum", "Agro", "Medika"], desa: "Mekarsari", sdg: [8, 12],
       teks: "Pendampingan izin edar dan perbaikan label produk pangan rumah tangga, ditutup dengan pembentukan kader keamanan pangan desa.",
       kegiatan: ["Inventarisasi produk dan status izin", "Basis data izin dan templat label", "Pendampingan pengajuan izin", "Pelatihan kader keamanan pangan"],
       sasaran: "Pelaku usaha pangan rumah tangga Mekarsari" },
@@ -120,7 +128,7 @@ window.NN = {
       teks: "Mengukur kualitas air sumur warga, memetakannya, dan mengedukasi kaitan air dengan kesehatan.",
       kegiatan: ["Pengukuran parameter air sumur", "Peta persebaran kualitas air", "Edukasi air dan kesehatan", "Edukasi perlindungan sumber air"],
       sasaran: "Warga pengguna air sumur Mekarsari" },
-    { kode: "SIMPUL Desa", nama: "Sistem Memetakan Pasokan Usaha Lintas Desa Keru–Mekarsari", klaster: "Saintek", lintas: ["Agro", "Soshum"], desa: "Keru & Mekarsari", sdg: [1, 8],
+    { unggulan: true, kode: "SIMPUL Desa", nama: "Sistem Memetakan Pasokan Usaha Lintas Desa Keru–Mekarsari", klaster: "Saintek", lintas: ["Agro", "Soshum"], desa: "Keru & Mekarsari", sdg: [1, 8],
       teks: "Menghubungkan hasil tani Keru dengan kebutuhan bahan baku usaha pangan Mekarsari lewat peta dan direktori pemasok.",
       kegiatan: ["Pendataan bahan baku dan hasil panen", "Peta alur pasokan", "Direktori pemasok dan pembeli", "Temu usaha lintas desa"],
       sasaran: "Pelaku usaha Mekarsari, petani dan peternak Keru" },
@@ -130,7 +138,7 @@ window.NN = {
       sasaran: "Warga belum lancar baca tulis dan anak SD Keru" },
 
     // SOSHUM
-    { kode: "GEMPITA UMKM", nama: "Gerakan Ekonomi Maju, Produktif, Tangguh UMKM", klaster: "Soshum", lintas: [], desa: "Keru & Mekarsari", sdg: [8, 9],
+    { unggulan: true, kode: "GEMPITA UMKM", nama: "Gerakan Ekonomi Maju, Produktif, Tangguh UMKM", klaster: "Soshum", lintas: [], desa: "Keru & Mekarsari", sdg: [8, 9],
       teks: "Pendampingan pelaku usaha dari pencatatan keuangan sampai QRIS, Google Maps, dan jejaring pemasaran.",
       kegiatan: ["Pendataan UMKM dan kendala usaha", "Pelatihan cashflow, HPP, SOP, dan media sosial", "Pendampingan PIRT dan halal", "QRIS dan Google Maps untuk usaha"],
       sasaran: "UMKM pangan Mekarsari, usaha potensial Keru, pemuda" },
@@ -138,7 +146,7 @@ window.NN = {
       teks: "Kelas kecakapan hidup untuk pelajar: keamanan digital, literasi keuangan, kesehatan remaja, dan perencanaan masa depan.",
       kegiatan: ["Digital Safety", "Cinta, Bangga, Paham Rupiah", "Remaja Sehat", "Perencanaan masa depan", "Literasi keuangan digital"],
       sasaran: "Siswa SD, SMP, dan SMA" },
-    { kode: "SEKAR", nama: "Sinergi Edukasi, Keaksaraan, dan Akses Ruang Belajar", klaster: "Soshum", lintas: [], desa: "Keru & Mekarsari", sdg: [4, 10, 17],
+    { unggulan: true, kode: "SEKAR", nama: "Sinergi Edukasi, Keaksaraan, dan Akses Ruang Belajar", klaster: "Soshum", lintas: [], desa: "Keru & Mekarsari", sdg: [4, 10, 17],
       teks: "Pojok literasi lintas usia yang dikelola karang taruna dan PKK setelah KKN selesai.",
       kegiatan: ["Pembangunan pojok literasi", "Pelatihan fasilitator lokal", "Pemulihan calistung", "Jadwal dan modul pengelolaan"],
       sasaran: "Warga dengan keterbatasan literasi, karang taruna, PKK" },
@@ -150,17 +158,17 @@ window.NN = {
       teks: "Membantu warga yang belum tuntas sekolah untuk mengakses Paket A, B, dan C lewat PKBM.",
       kegiatan: ["Pemetaan kebutuhan pendidikan", "Sosialisasi pendidikan kesetaraan", "Pendampingan dokumen", "Penghubungan ke PKBM"],
       sasaran: "Warga yang belum menyelesaikan pendidikan formal" },
-    { kode: "TANGKAS", nama: "Talenta dan Keterampilan Generasi Muda untuk Kesiapan Kerja", klaster: "Soshum", lintas: [], desa: "Keru & Mekarsari", sdg: [4, 8],
+    { unggulan: true, kode: "TANGKAS", nama: "Talenta dan Keterampilan Generasi Muda untuk Kesiapan Kerja", klaster: "Soshum", lintas: [], desa: "Keru & Mekarsari", sdg: [4, 8],
       teks: "Pemuda dilatih keterampilan praktis, menyusun CV, mencari kerja daring, dan simulasi wawancara.",
       kegiatan: ["Pemetaan minat dan keterampilan", "Pelatihan keterampilan bersama UMKM", "CV dan portofolio", "Simulasi wawancara kerja"],
       sasaran: "Pemuda yang belum bekerja dan pencari kerja" },
 
     // AGRO
-    { kode: "GEMATER", nama: "Gerakan Edukasi, Mitigasi, serta Aksi Kesehatan Ternak", klaster: "Agro", lintas: [], desa: "Keru & Mekarsari", sdg: [2, 3, 6, 12],
+    { unggulan: true, kode: "GEMATER", nama: "Gerakan Edukasi, Mitigasi, serta Aksi Kesehatan Ternak", klaster: "Agro", lintas: [], desa: "Keru & Mekarsari", sdg: [2, 3, 6, 12],
       teks: "Dua tahap: Know to Prevent (edukasi kesehatan ternak dan biosekuriti) lalu Act to Improve (vaksinasi, vitamin, mineral block, disinfektan alami).",
       kegiatan: ["Pemeriksaan dan penyuluhan bersama puskeswan", "Edukasi bloat, scabies, dan Newcastle Disease", "Vaksinasi ND dan vitamin", "Mineral block dari cangkang telur"],
       sasaran: "Peternak kambing, domba, sapi, dan ayam" },
-    { kode: "SEJATI", nama: "Serabut dan Jerami Tani", klaster: "Agro", lintas: [], desa: "Keru", sdg: [2, 12, 13, 15],
+    { unggulan: true, kode: "SEJATI", nama: "Serabut dan Jerami Tani", klaster: "Agro", lintas: [], desa: "Keru", sdg: [2, 12, 13, 15],
       teks: "Limbah pertanian diolah menjadi EcoPot dari sabut kelapa, mulsa jerami, dan jerami amoniasi untuk pakan.",
       kegiatan: ["Demonstrasi EcoPot sabut kelapa", "Pembuatan mulsa jerami", "Pelatihan jerami amoniasi (Jermon)", "Manajemen penyimpanan"],
       sasaran: "Petani dan warga Keru" },
@@ -192,13 +200,13 @@ window.NN = {
       teks: "GIZTA Moms untuk ibu dan balita (MPASI pangan lokal, Dapur Siaga) dan GIZTA Kids untuk anak SD (Isi Piringku, susu dan telur).",
       kegiatan: ["Sosialisasi pencegahan stunting", "Demo MPASI pangan lokal", "E-booklet resep", "Misi Selamatkan Susu dan Telur"],
       sasaran: "Ibu hamil, ibu menyusui, balita, anak SD" },
-    { kode: "KELAPA BERDAYA", nama: "Diversifikasi Olahan Kelapa", klaster: "Agro", lintas: ["Soshum"], desa: "Keru", sdg: [8, 9, 12],
+    { unggulan: true, kode: "KELAPA BERDAYA", nama: "Diversifikasi Olahan Kelapa", klaster: "Agro", lintas: ["Soshum"], desa: "Keru", sdg: [8, 9, 12],
       teks: "Kelapa yang biasa dijual mentah diolah menjadi Coco Crunch (camilan) dan Coco Lipbalm (perawatan diri).",
       kegiatan: ["Demonstrasi Coco Crunch", "Demonstrasi Coco Lipbalm", "Kemasan, label, dan harga jual"],
       sasaran: "Pemuda desa, UMKM, dan pengolah kelapa" },
 
     // MEDIKA
-    { kode: "CEKAT + SIGAP", nama: "Cek Kesehatan dan Tindak Lanjut + Sosialisasi Tindakan Tanggap Darurat", klaster: "Medika", lintas: [], desa: "Keru & Mekarsari", sdg: [3, 17],
+    { unggulan: true, kode: "CEKAT + SIGAP", nama: "Cek Kesehatan dan Tindak Lanjut + Sosialisasi Tindakan Tanggap Darurat", klaster: "Medika", lintas: [], desa: "Keru & Mekarsari", sdg: [3, 17],
       teks: "Skrining gula darah, asam urat, kolesterol, dan tekanan darah, ditambah pelatihan pertolongan pertama lima stasiun.",
       kegiatan: ["Skrining kesehatan", "Edukasi obat dan rokok", "Arahan Cek Kesehatan Gratis", "Pelatihan P3K untuk kader"],
       sasaran: "Masyarakat, lansia, kader, karang taruna" },
@@ -210,7 +218,7 @@ window.NN = {
       teks: "Skrining gigi bersama dokter gigi puskesmas dan praktik sikat gigi yang benar untuk anak SD.",
       kegiatan: ["Skrining gigi", "Edukasi kesehatan mulut", "Praktik sikat gigi", "Tindak lanjut puskesmas"],
       sasaran: "Anak SD" },
-    { kode: "AKSI HIDUP SEHAT", nama: "Aksi Hidup Sehat", klaster: "Medika", lintas: ["Agro"], desa: "Keru & Mekarsari", sdg: [2, 3, 17],
+    { unggulan: true, kode: "AKSI HIDUP SEHAT", nama: "Aksi Hidup Sehat", klaster: "Medika", lintas: ["Agro"], desa: "Keru & Mekarsari", sdg: [2, 3, 17],
       teks: "Senam bersama, PHBS rumah tangga, Isi Piringku berbasis pangan lokal, dan pencegahan stunting.",
       kegiatan: ["Senam sehat", "Edukasi PHBS", "Gizi seimbang pangan lokal", "Diversifikasi pangan"],
       sasaran: "Warga, ibu PKK, karang taruna" },
@@ -218,7 +226,7 @@ window.NN = {
       teks: "Pelajar diajak memeriksa legalitas kosmetik di BPOM dan memahami kandungan skincare.",
       kegiatan: ["Edukasi kandungan kosmetik", "Cek legalitas BPOM", "Beauty Lab dan Quiz Battle", "Beauty Safety Corner"],
       sasaran: "Siswa SMP, SMA, SMK" },
-    { kode: "REMAJA SEHAT", nama: "Remaja Sehat", klaster: "Medika", lintas: [], desa: "Keru", sdg: [3, 4, 5],
+    { unggulan: true, kode: "REMAJA SEHAT", nama: "Remaja Sehat", klaster: "Medika", lintas: [], desa: "Keru", sdg: [3, 4, 5],
       teks: "Edukasi pubertas, kesehatan reproduksi, dan risiko perkawinan anak dengan sesi tanya jawab anonim.",
       kegiatan: ["Edukasi pubertas", "Kesehatan reproduksi", "Risiko perkawinan anak", "Tanya jawab anonim"],
       sasaran: "Remaja SMP dan SMA Keru" }
@@ -232,6 +240,48 @@ window.NN = {
       { nama: "Pertunjukan Budaya", teks: "Tari Gandrung, Gendang Beleq, gamelan Sasak, dan Peresean bersama sanggar lokal." },
       { nama: "Talkshow UMKM", teks: "Pelaku usaha lokal berbagi pengalaman dan strategi mengembangkan bisnis." },
       { nama: "Booth Interaktif", teks: "Pameran hasil program kerja, kuis, dan permainan edukatif untuk pengunjung." }
+    ]
+  },
+
+  /* KEMITRAAN — dari proposal sponsorship tim */
+  mitra: {
+    manfaat: [
+      { judul: "Citra positif", teks: "Terlibat langsung dalam pembangunan dan pemberdayaan masyarakat desa." },
+      { judul: "Publikasi merek", teks: "Logo dan produk tampil di banner, booklet, poster, backdrop, slide, dan media sosial sampai Narmada Festival." },
+      { judul: "Penyaluran CSR", teks: "Program tanggung jawab sosial tersalurkan ke kegiatan yang sesuai kebutuhan warga." },
+      { judul: "Laporan terbuka", teks: "Perkembangan kegiatan dan penggunaan dana dilaporkan berkala dan di akhir program." }
+    ],
+    // alokasi per paket (rupiah) — urutan: Saintek, Soshum, Agro, Medika, Festival
+    paket: [
+      { nama: "Bronze", nilai: 5000000, alokasi: [1800000, 700000, 1000000, 800000, 700000] },
+      { nama: "Silver", nilai: 10000000, alokasi: [3500000, 1400000, 2000000, 1700000, 1400000] },
+      { nama: "Gold", nilai: 25000000, alokasi: [8700000, 3600000, 5000000, 4100000, 3600000] },
+      { nama: "Platinum", nilai: 45000000, alokasi: [15700000, 6400000, 9000000, 7500000, 6400000] },
+      { nama: "Diamond", nilai: 66410000, alokasi: [24385000, 10000000, 14025000, 8000000, 10000000] }
+    ],
+    // kontraprestasi: nilai per paket [Bronze, Silver, Gold, Platinum, Diamond]; "" = tidak dapat
+    benefit: [
+      ["Follow & subscribe", ["✓", "✓", "✓", "✓", "✓"]],
+      ["Logo di poster", ["S", "S", "M", "L", "XL"]],
+      ["Logo di banner/backdrop", ["S", "S", "M", "L", "XL"]],
+      ["Live report harian", ["S", "S", "M", "L", "XL"]],
+      ["After report", ["S", "S", "M", "L", "XL"]],
+      ["Ucapan oleh MC", ["", "✓", "✓", "✓", "✓"]],
+      ["Weekly report", ["", "S", "M", "L", "XL"]],
+      ["Logo di ID card", ["", "", "M", "L", "XL"]],
+      ["Logo di vest", ["", "", "M", "L", "XL"]],
+      ["Brand content", ["", "", "1x", "2x", "5x"]],
+      ["After movie", ["", "", "", "Credit", "Featured"]],
+      ["Booth sponsor", ["", "", "", "✓", "✓"]],
+      ["Ide program khusus", ["", "", "", "", "✓"]],
+      ["Konten eksklusif", ["", "", "", "", "✓"]]
+    ],
+    inkind: ["Bantuan transportasi", "Dukungan logistik", "Peralatan dan fasilitas pendukung program", "Kolaborasi CSR: ide, pendampingan, dan pelatihan warga"],
+    langkah: [
+      { judul: "Hubungi kami", teks: "Kirim surel untuk meminta proposal lengkap dan berdiskusi." },
+      { judul: "Pilih paket", teks: "Tentukan paket finansial atau bentuk dukungan non-tunai." },
+      { judul: "Tanda tangan MoU", teks: "Pembayaran lunas, atau uang muka minimal 50% saat MoU." },
+      { judul: "Pelunasan", teks: "Sisa pembayaran paling lambat Juli 2027, lalu publikasi berjalan." }
     ]
   },
 
