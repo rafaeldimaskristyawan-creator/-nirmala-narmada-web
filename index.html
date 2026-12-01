@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nirmala Narmada · KKN-PPM UGM Periode 2</title>
+  <meta name="description" content="Unit KKN-PPM UGM Periode 2 di Desa Keru dan Mekarsari, Kecamatan Narmada, Lombok Barat. Rooted Villages, Growing Value, Connected Corridor.">
+  <meta name="theme-color" content="#1F3D2B">
+  <meta property="og:title" content="Nirmala Narmada · KKN-PPM UGM">
+  <meta property="og:description" content="Rooted Villages, Growing Value, Connected Corridor. Desa Keru dan Mekarsari, Kecamatan Narmada, Lombok Barat.">
+  <meta property="og:type" content="website">
+  <!-- <meta property="og:image" content="/assets/img/og.jpg"> isi setelah ada gambar 1200x630 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D2B'/%3E%3Cpath d='M14 44 L26 22 L34 34 L40 26 L50 44Z' fill='%23C49A45'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Layar pembuka -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <svg viewBox="0 0 120 60" class="pre-motif"><path d="M0 30 L15 10 L30 30 L45 10 L60 30 L75 10 L90 30 L105 10 L120 30 M0 50 L15 30 L30 50 L45 30 L60 50 L75 30 L90 50 L105 30 L120 50"/></svg>
+    <p class="pre-name">Nirmala Narmada</p>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <header class="nav" id="nav">
+    <a href="#beranda" class="brand" aria-label="Nirmala Narmada, ke beranda">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 48 L24 18 L34 34 L42 24 L56 48Z"/></svg>
+      <span>Nirmala Narmada</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Menu utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#desa">Desa</a>
+      <a href="#program">Program Kerja</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#media">Media</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#kontak" class="menu-cta">Kontak</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- BERANDA -->
+    <section class="hero" id="beranda">
+      <div class="hero-media" id="heroMedia">
+        <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10261A"/><stop offset=".55" stop-color="#3F5A3A"/><stop offset="1" stop-color="#C9A866"/></linearGradient>
+            <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6DFA3"/><stop offset="1" stop-color="#F6DFA3" stop-opacity="0"/></radialGradient>
+            <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A6847"/><stop offset="1" stop-color="#2C4A33"/></linearGradient>
+            <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#365538"/><stop offset="1" stop-color="#1F3D2B"/></linearGradient>
+            <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25452F"/><stop offset="1" stop-color="#132A1D"/></linearGradient>
+          </defs>
+          <rect width="1440" height="900" fill="url(#sky)"/>
+          <circle cx="1040" cy="430" r="260" fill="url(#sun)" class="sun"/>
+          <circle cx="1040" cy="430" r="62" fill="#F3D58E" opacity=".9" class="sun"/>
+          <path data-depth=".08" d="M0 560 L420 520 L760 300 L820 285 L880 300 L1180 500 L1440 530 L1440 900 L0 900Z" fill="#5E7255" opacity=".75"/>
+          <path data-depth=".16" d="M0 610 C220 560 380 590 560 560 C760 528 900 600 1100 570 C1260 548 1360 575 1440 560 L1440 900 L0 900Z" fill="url(#h1)"/>
+          <g data-depth=".26">
+            <path d="M0 690 C260 640 520 680 760 650 C1000 620 1220 670 1440 640 L1440 900 L0 900Z" fill="url(#h2)"/>
+            <g stroke="#7E9A62" stroke-opacity=".35" fill="none" stroke-width="2">
+              <path d="M0 720 C260 676 520 712 760 684 C1000 656 1220 702 1440 674"/>
+              <path d="M0 752 C260 712 520 746 760 720 C1000 694 1220 736 1440 710"/>
+              <path d="M0 786 C260 748 520 780 760 756 C1000 732 1220 770 1440 746"/>
+            </g>
+          </g>
+          <g data-depth=".38" fill="#132A1D">
+            <path d="M0 800 C300 760 600 800 900 780 C1150 764 1320 790 1440 776 L1440 900 L0 900Z" fill="url(#h3)"/>
+            <g class="palm" transform="translate(180 790)"><path d="M0 0 L6 -150 L10 0Z"/><path d="M7 -150 C-40 -170 -70 -150 -90 -120 C-50 -150 -20 -150 7 -146 Z M7 -150 C50 -175 85 -160 100 -125 C60 -150 30 -152 7 -146Z M7 -152 C-10 -190 -45 -205 -70 -200 C-35 -190 -12 -175 7 -150Z M7 -152 C25 -195 60 -205 85 -195 C50 -188 28 -175 7 -150Z"/></g>
+            <g class="palm" transform="translate(1300 776) scale(.8)"><path d="M0 0 L6 -150 L10 0Z"/><path d="M7 -150 C-40 -170 -70 -150 -90 -120 C-50 -150 -20 -150 7 -146 Z M7 -150 C50 -175 85 -160 100 -125 C60 -150 30 -152 7 -146Z M7 -152 C-10 -190 -45 -205 -70 -200 C-35 -190 -12 -175 7 -150Z M7 -152 C25 -195 60 -205 85 -195 C50 -188 28 -175 7 -150Z"/></g>
+          </g>
+        </svg>
+        <!-- Kalau assets/video/hero.mp4 ada, main.js menaruh video di sini -->
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-in">
+        <p class="eyebrow reveal-line">KKN-PPM UGM Periode 2 · Kecamatan Narmada, Lombok Barat</p>
+        <h1 class="hero-title" id="heroTitle">Nirmala Narmada</h1>
+        <p class="hero-tag" id="heroTag"></p>
+        <p class="hero-lead reveal-line" id="heroLead"></p>
+        <div class="hero-cta reveal-line">
+          <a href="#desa" class="btn btn-gold magnetic">Jelajahi Dua Desa</a>
+          <a href="#program" class="btn btn-ghost magnetic">Lihat Program Kerja</a>
+        </div>
+      </div>
+      <button class="video-toggle" id="videoToggle" hidden aria-label="Jeda video">❚❚</button>
+      <a href="#pengantar" class="scroll-cue" aria-label="Gulir ke bawah"><span></span></a>
+    </section>
+
+    <!-- PENGANTAR -->
+    <section class="band light" id="pengantar">
+      <div class="wrap">
+        <div class="intro-head">
+          <h2 class="title reveal">Tumbuh dari desa,<br>terhubung ke kota.</h2>
+          <p class="lede reveal">Kami datang untuk belajar dari apa yang sudah tumbuh di Keru dan Mekarsari, lalu merancang bersama warga langkah-langkah kecil yang bisa terus dirawat setelah KKN selesai.</p>
+        </div>
+        <div class="pillars" id="pilar"></div>
+        <div class="stats" id="angka"></div>
+      </div>
+    </section>
+
+    <!-- DESA -->
+    <section class="band dark desa" id="desa">
+      <div class="wrap">
+        <h2 class="title reveal">Dua desa, satu koridor</h2>
+        <p class="lede reveal">Keru di timur dan Mekarsari di gerbang Mataram. Gulir atau pilih desa, peta akan mengikuti. Buka profil desa untuk membaca potensi dan kebutuhannya.</p>
+      </div>
+      <div class="desa-grid wrap">
+        <div class="map-wrap">
+          <div class="desa-tabs" id="desaTabs" role="tablist"></div>
+          <div id="map" class="map" role="region" aria-label="Peta lokasi desa"></div>
+          <p class="map-note">Titik indikatif, bukan batas wilayah resmi.</p>
+        </div>
+        <div class="desa-cards" id="desaCards"></div>
+      </div>
+    </section>
+
+    <!-- SELINGAN -->
+    <section class="interlude">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" class="interlude-bg"><path d="M0 260 C240 200 480 250 720 220 C960 190 1200 240 1440 210 L1440 400 L0 400Z" fill="#C49A45" opacity=".18"/><path d="M0 300 C240 250 480 300 720 270 C960 240 1200 290 1440 260 L1440 400 L0 400Z" fill="#C49A45" opacity=".25"/></svg>
+      <div class="wrap">
+        <p class="quote reveal">Potensinya sudah tumbuh.<br><em>Tugas kita merawatnya bersama.</em></p>
+        <a href="#program" class="btn btn-gold magnetic reveal">Lihat program kerja</a>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section class="band light" id="program">
+      <div class="wrap">
+        <h2 class="title reveal">Dari masalah ke langkah nyata</h2>
+        <p class="lede reveal">Rancangan program kerja dari empat klaster. Setiap program dilengkapi alat bantu, simulasi, atau penelusuran tahap. Semuanya masih rancangan dan akan dibahas ulang bersama warga sebelum dijalankan.</p>
+        <div class="filters" id="filters" role="tablist" aria-label="Saring klaster"></div>
+        <div class="prog-grid" id="progGrid"></div>
+        <p class="sample-note">Program di atas masih contoh untuk prototipe. Isinya akan diganti dengan proker final.</p>
+        <div class="status-legend" id="statusLegend"></div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section class="band dark" id="galeri">
+      <div class="wrap">
+        <h2 class="title reveal">Keru dan Mekarsari dalam gambar</h2>
+        <p class="lede reveal">Sawah, kebun, pasar, dan wajah warga. Foto asli akan menggantikan ilustrasi ini setelah survei.</p>
+        <div class="filters" id="galFilters"></div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="band light" id="media">
+      <div class="wrap">
+        <h2 class="title reveal">Kabar dari Nirmala Narmada</h2>
+        <p class="lede reveal">Persiapan, proses, dan cerita program kami bagikan lewat kanal resmi berikut.</p>
+        <div class="socials" id="socials"></div>
+        <div class="feed">
+          <div class="feed-card"><span>Segera hadir</span></div>
+          <div class="feed-card"><span>Segera hadir</span></div>
+          <div class="feed-card"><span>Segera hadir</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="band cream" id="tentang">
+      <div class="wrap">
+        <div class="about">
+          <h2 class="title reveal">Tentang Nirmala Narmada</h2>
+          <div class="reveal">
+            <p>Nirmala Narmada adalah unit KKN-PPM Universitas Gadjah Mada Periode 2 untuk Desa Keru dan Desa Mekarsari, Kecamatan Narmada, Kabupaten Lombok Barat.</p>
+            <p>Tiga puluh mahasiswa dari empat klaster akan tinggal dan bekerja bersama warga pada Juni sampai Agustus 2027, dengan fokus memperkuat ekonomi desa peri-urban berbasis rantai nilai agribisnis di koridor Mataram–Narmada.</p>
+          </div>
+        </div>
+        <div class="principles" id="prinsip"></div>
+        <h3 class="subtitle reveal">Tim kami</h3>
+        <div class="filters" id="timFilters"></div>
+        <div class="team" id="team"></div>
+        <p class="sample-note">Daftar anggota masih contoh. Isi di js/data.js.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- KONTAK -->
+  <footer class="band dark footer" id="kontak">
+    <div class="wrap">
+      <h2 class="title big reveal">Mari berkolaborasi.</h2>
+      <p class="lede reveal">Untuk kerja sama program, sponsorship, atau liputan, hubungi kami lewat surel atau media sosial resmi tim.</p>
+      <div class="foot-grid">
+        <div><h4>Surel</h4><p id="footEmail"></p></div>
+        <div><h4>Media sosial</h4><ul id="footSos"></ul></div>
+        <div><h4>Jelajahi</h4><ul><li><a href="#desa">Desa</a></li><li><a href="#program">Program Kerja</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#tentang">Tentang Kami</a></li></ul></div>
+      </div>
+      <p class="copy">© 2027 Nirmala Narmada · KKN-PPM Universitas Gadjah Mada</p>
+    </div>
+  </footer>
+
+  <!-- Overlay halaman penuh: profil desa & detail program -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+    <div class="ov-bar">
+      <button class="ov-back" id="ovBack">← <span id="ovBackLabel">Kembali</span></button>
+      <span class="ov-crumb" id="ovCrumb"></span>
+    </div>
+    <div class="ov-body" id="ovBody"></div>
+  </div>
+
+  <!-- Lightbox galeri -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Tutup">✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Foto sebelumnya">‹</button>
+    <figure><div class="lb-img" id="lbImg"></div><figcaption><span id="lbCount"></span> <span id="lbCap"></span></figcaption></figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Foto berikutnya">›</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
