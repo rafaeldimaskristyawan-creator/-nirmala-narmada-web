@@ -43,3 +43,8 @@ Saat upload lewat GitHub, seret **folder** `css`, `js`, dan `assets`, bukan hany
 npx serve .
 ```
 lalu buka http://localhost:3000.
+
+## Catatan v4
+- Logo header/footer memakai gambar resmi: `assets/img/logo-navy.png` (atas) dan `logo-light.png` (bawah).
+- Tema, misi, penjelasan KKN-PPM, angka kecamatan, Humas, narahubung sponsor, dan link proposal ada di `js/data.js` bagian `unit`.
+- Ganti file proposal: ubah ID Drive di `unit.proposal.lihat` dan `unit.proposal.unduh`.

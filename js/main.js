@@ -20,7 +20,8 @@
     sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = s.id; });
     $$("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
   };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  addEventListener("scroll", () => { onScroll(); if (window.__nnReady) { temaFill(); journey(); } }, { passive: true });
+  onScroll();
 
   /* ---------- Hitung mundur ---------- */
   const cdHTML = (target, label, doneText) => {
@@ -41,32 +42,51 @@
   const one = facts.map(([b, s]) => `<span><b>${esc(b)}</b>${esc(s)}<i>✦</i></span>`).join("");
   $("#ticker").innerHTML = one + one;
 
-  /* ---------- Rantai nilai ---------- */
-  const orbIcon = [
-    '<path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 17c-2.5 0-4.5-1.6-4.5-4 2.5 0 4.5 1.6 4.5 4zM12 17c0-2.4 2-4 4.5-4 0 2.4-2 4-4.5 4z"/>',
-    '<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/>',
-    '<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M10 20v-5h4v5"/>'
-  ];
-  const chain = $("#chain"), panel = $("#chainPanel");
-  chain.innerHTML = D.rantai.map((r, i) => `
-    <button class="node" role="tab" id="node-${r.id}" aria-controls="chainPanel" aria-selected="${i === 0}" data-i="${i}">
-      <span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${orbIcon[i]}</svg></span><span class="t">${esc(r.tahap.toUpperCase())}</span>
-      <span class="n">${esc(r.nama)}</span><span class="s">${esc(r.sub)}</span>
-    </button>`).join("");
-  const showChain = i => {
-    const r = D.rantai[i];
-    $$(".node", chain).forEach((b, k) => b.setAttribute("aria-selected", k === i));
-    panel.setAttribute("aria-labelledby", "node-" + r.id);
-    panel.innerHTML = `<p class="fade">${esc(r.teks)}</p><div class="nums fade">${r.angka.map(([b, s]) => `<div><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("")}</div>`;
+  /* ---------- Tema: kata menyala saat digulir ---------- */
+  const tt = $("#temaText");
+  tt.innerHTML = D.unit.tema.split(" ").map(w => `<span>${esc(w)}</span>`).join(" ");
+  const words = $$("span", tt);
+  const temaFill = () => {
+    const r = tt.getBoundingClientRect(), vh = innerHeight;
+    const k = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+    const n = Math.round(k * words.length);
+    words.forEach((w, i) => w.classList.toggle("on", i < n));
   };
-  chain.addEventListener("click", e => { const b = e.target.closest(".node"); if (b) showChain(+b.dataset.i); });
-  chain.addEventListener("keydown", e => {
-    if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
-    const cur = $$(".node", chain).findIndex(b => b.getAttribute("aria-selected") === "true");
-    const n = (cur + (e.key === "ArrowRight" ? 1 : -1) + D.rantai.length) % D.rantai.length;
-    showChain(n); $$(".node", chain)[n].focus();
-  });
-  showChain(0);
+  if (reduce) words.forEach(w => w.classList.add("on"));
+  $("#kknppm").textContent = D.unit.kknppm;
+  $("#locFacts").innerHTML = D.unit.kecamatan.map(([b, s]) => `<div><dt>${esc(b)}</dt><dd>${esc(s)}</dd></div>`).join("");
+  $("#visi").textContent = D.unit.visi;
+  $("#misi").innerHTML = D.unit.misi.map((m, i) => `<button class="misi-item" role="tab" aria-selected="${i === 0}" data-i="${i}"><span class="mn">${i + 1}</span><span class="mt">${esc(m)}</span></button>`).join("");
+  let misiTimer = null;
+  const setMisi = i => $$(".misi-item").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+  const misiAuto = () => { clearInterval(misiTimer); if (reduce) return; misiTimer = setInterval(() => {
+    const cur = $$(".misi-item").findIndex(b => b.getAttribute("aria-selected") === "true");
+    setMisi((cur + 1) % D.unit.misi.length); }, 4200); };
+  $("#misi").addEventListener("click", e => { const b = e.target.closest(".misi-item"); if (b) { setMisi(+b.dataset.i); misiAuto(); } });
+  $("#misi").addEventListener("mouseenter", () => clearInterval(misiTimer));
+  $("#misi").addEventListener("mouseleave", misiAuto);
+  misiAuto();
+
+  /* ---------- Rantai nilai: perjalanan bergulir ---------- */
+  const jSec = $("#rantai"), road = $("#jRoad"), cart = $("#jCart"), jStop = $("#jStop");
+  const L0 = road.getTotalLength();
+  road.style.strokeDasharray = L0; road.style.strokeDashoffset = L0;
+  const stops = [0, .5, 1]; let lastStop = -1;
+  const showStop = i => {
+    if (i === lastStop) return; lastStop = i;
+    const r = D.rantai[i];
+    $$(".j-node").forEach(n => n.classList.toggle("on", +n.dataset.n <= i));
+    jStop.innerHTML = `<div class="fade"><span class="j-tag">${esc(r.tahap)}</span><h3>${esc(r.nama)} <small>${esc(r.sub)}</small></h3><p>${esc(r.teks)}</p>
+      <ul>${r.angka.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ul></div>`;
+  };
+  const journey = () => {
+    const r = jSec.getBoundingClientRect(), total = r.height - innerHeight;
+    const k = reduce ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
+    road.style.strokeDashoffset = L0 * (1 - k);
+    const pt = road.getPointAtLength(L0 * k); cart.setAttribute("cx", pt.x); cart.setAttribute("cy", pt.y);
+    showStop(k < .33 ? 0 : k < .8 ? 1 : 2);
+  };
+  showStop(0);
 
   /* ---------- Dua desa + peta bercerita ---------- */
   const steps = $("#villages");
@@ -243,7 +263,7 @@
   const dTabs = { profil: `<p>${esc(dp.bio)}</p>`, fokus: `<div class="tags">${dp.fokus.map(f => `<span>${esc(f)}</span>`).join("")}</div>`,
     pengabdian: `<div class="pg">${dp.pengabdian.map(x => `<div><b>${esc(x.judul)}</b>${esc(x.teks)}</div>`).join("")}</div>`, relevansi: `<p>${esc(dp.relevansi)}</p>` };
   const dLabel = { profil: "Profil", fokus: "Fokus riset", pengabdian: "Pengabdian", relevansi: "Untuk Narmada" };
-  $("#dpl").innerHTML = `<span class="av">${dp.foto ? `<img src="${esc(dp.foto)}" alt="Foto ${esc(dp.nama)}">` : esc(initials(dp.nama.replace(/^Dr\. Ir\. /, "")))}</span>
+  $("#dpl").innerHTML = `<span class="av">${dp.foto ? `<img src="${esc(dp.foto)}" alt="Foto ${esc(dp.nama)}" referrerpolicy="no-referrer" onerror="this.replaceWith('AP')">` : "AP"}</span>
     <div><small>${esc(dp.peran)}</small><b>${esc(dp.nama)}</b><span>${esc(dp.asal)}</span>
     <div class="dtabs" role="group" aria-label="Tentang DPL">${Object.keys(dTabs).map((k, i) => `<button aria-pressed="${i === 0}" data-t="${k}">${dLabel[k]}</button>`).join("")}</div>
     <div class="dbody" id="dBodyDpl">${dTabs.profil}</div></div>`;
@@ -267,22 +287,26 @@
     $$(".mem").forEach(m => m.hidden = b.dataset.k !== "Semua" && m.dataset.k !== b.dataset.k);
   });
 
-  /* ---------- Kontak ---------- */
+  /* ---------- Kontak & footer ---------- */
   const ico = {
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
-    tt: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.2 4.2 5 4.5"/>'
+    tt: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.2 4.2 5 4.5"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.3 4.2 4.5 4.6l1.2-1.1 1.8.8-.3 1.6c-3.8.4-8-3.6-7.7-7.4l1.6-.3.8 1.8z"/>'
   };
+  const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
   const u = D.unit;
-  $("#contact").innerHTML = `
-    <button class="ct" id="copyMail" type="button"><span class="ic"><svg viewBox="0 0 24 24">${ico.mail}</svg></span><span><small>Surel</small><b>${esc(u.email)}</b></span><span class="go">Salin</span></button>
-    <a class="ct" href="${esc(u.instagram.url)}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24">${ico.ig}</svg></span><span><small>Instagram</small><b>${esc(u.instagram.handle)}</b></span><span class="go">Buka ↗</span></a>
-    <a class="ct" href="${esc(u.tiktok.url)}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24">${ico.tt}</svg></span><span><small>TikTok</small><b>${esc(u.tiktok.handle)}</b></span><span class="go">Buka ↗</span></a>`;
+  $("#footSos").innerHTML = `<a href="${esc(u.instagram.url)}" target="_blank" rel="noopener" aria-label="Instagram ${esc(u.instagram.handle)}">${svg("ig")}</a>
+    <a href="${esc(u.tiktok.url)}" target="_blank" rel="noopener" aria-label="TikTok ${esc(u.tiktok.handle)}">${svg("tt")}</a>
+    <a href="mailto:${esc(u.email)}" aria-label="Surel">${svg("mail")}</a><span>${esc(u.instagram.handle)}</span>`;
+  $("#footContact").innerHTML = `
+    <li>${svg("pin")}<span>Kecamatan Narmada, Kabupaten Lombok Barat, Provinsi Nusa Tenggara Barat.</span></li>
+    <li>${svg("mail")}<span><a href="mailto:${esc(u.email)}">${esc(u.email)}</a></span></li>
+    <li>${svg("wa")}<span><b>Hubungan Masyarakat:</b><br><a href="${esc(u.humas.wa)}" target="_blank" rel="noopener">${esc(u.humas.telp)} (${esc(u.humas.nama)})</a></span></li>`;
+  $("#footWa").href = u.humas.wa;
   const toast = msg => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); };
-  $("#copyMail").onclick = async () => {
-    try { await navigator.clipboard.writeText(u.email); toast("Alamat surel disalin"); }
-    catch { location.href = "mailto:" + u.email; }
-  };
+  const copy = async (txt, label) => { try { await navigator.clipboard.writeText(txt); toast(label + " disalin"); } catch { location.href = "mailto:" + txt; } };
 
   /* ---------- Kemitraan ---------- */
   const M = D.mitra, rp = n => "Rp" + n.toLocaleString("id-ID");
@@ -305,7 +329,16 @@
   showTier(2);
   $("#inkind").innerHTML = M.inkind.map(x => `<li>${esc(x)}</li>`).join("");
   $("#flow").innerHTML = M.langkah.map(x => `<li><b>${esc(x.judul)}</b>${esc(x.teks)}</li>`).join("");
-  $("#mitraMail").href = `mailto:${D.unit.email}?subject=${encodeURIComponent("Permintaan proposal kemitraan Nirmala Narmada 2027")}`;
+  const P = D.unit.proposal, S = D.unit.sponsor;
+  $("#pDownload").href = P.unduh; $("#pView").href = P.lihat; $("#pSize").textContent = P.judul + " · " + P.ukuran;
+  $("#pDownload").addEventListener("click", () => toast("Unduhan dimulai. File cukup besar, mohon tunggu."));
+  $("#narahubung").innerHTML = `<p class="nh-t">Narahubung sponsorship</p>
+    <div class="nh-card"><span class="nh-av">SG</span><div><b>${esc(S.nama)}</b><span>${esc(S.peran)}</span></div></div>
+    <button class="nh-row" id="cpS" type="button">${svg("mail")}<span><small>Surel narahubung</small>${esc(S.email)}</span><em>Salin</em></button>
+    <button class="nh-row" id="cpT" type="button">${svg("mail")}<span><small>Surel tim</small>${esc(u.email)}</span><em>Salin</em></button>
+    <a class="nh-mail" href="mailto:${esc(S.email)}?cc=${esc(u.email)}&subject=${encodeURIComponent("Kerja sama sponsorship Nirmala Narmada 2027")}">Kirim surel sekarang →</a>`;
+  $("#cpS").onclick = () => copy(S.email, "Surel narahubung");
+  $("#cpT").onclick = () => copy(u.email, "Surel tim");
 
   /* ---------- Kartu anggota: ketuk untuk detail ---------- */
   $("#team").addEventListener("click", e => { const m = e.target.closest(".mem:not(.ghost)"); if (m) m.classList.toggle("flip"); });
@@ -319,6 +352,17 @@
     ring.style.strokeDashoffset = 144.5 * (1 - k); toTop.classList.toggle("on", scrollY > innerHeight);
   }, { passive: true });
   toTop.onclick = () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+
+  /* ---------- Lambang mengikuti kursor ---------- */
+  const art = $("#heroArt");
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    art.addEventListener("pointermove", e => {
+      const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      art.style.setProperty("--rx", (-y * 14) + "deg"); art.style.setProperty("--ry", (x * 18) + "deg");
+    });
+    art.addEventListener("pointerleave", () => { art.style.setProperty("--rx", "0deg"); art.style.setProperty("--ry", "0deg"); });
+  }
+  window.__nnReady = true; temaFill(); journey();
 
   /* ---------- Muncul saat digulir ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });

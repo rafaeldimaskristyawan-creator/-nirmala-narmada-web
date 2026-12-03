@@ -23,6 +23,28 @@ window.NN = {
     email: "kknugm.nirmalanarmada@gmail.com",
     instagram: { handle: "@nirmala.narmada", url: "https://www.instagram.com/nirmala.narmada/" },
     tiktok: { handle: "@nirmala.narmada", url: "https://www.tiktok.com/@nirmala.narmada" },
+    humas: { nama: "Stefy", telp: "+62 813-2993-7189", wa: "https://wa.me/6281329937189" },
+    sponsor: { nama: "Shallom Gracia Natali Anantya", peran: "Divisi Sponsorship", email: "shallomgracianatalianantya@mail.ugm.ac.id" },
+    proposal: {
+      judul: "Proposal Sponsorship Nirmala Narmada 2027",
+      lihat: "https://drive.google.com/file/d/1YWB4Kv33kVoV90DTqS7Biv-Q3MYEpLkK/view",
+      unduh: "https://drive.usercontent.google.com/download?id=1YWB4Kv33kVoV90DTqS7Biv-Q3MYEpLkK&export=download&confirm=t",
+      ukuran: "PDF · ±155 MB"
+    },
+    kecamatan: [
+      ["10–11 km", "di timur Kota Mataram"],
+      ["112,77 km²", "luas Kecamatan Narmada"],
+      ["21 desa", "dalam satu kecamatan"],
+      ["110.426 jiwa", "penduduk (Lombok Barat Dalam Angka 2026)"]
+    ],
+    kknppm: "KKN-PPM (Kuliah Kerja Nyata – Pembelajaran Pemberdayaan Masyarakat) adalah mata kuliah wajib Universitas Gadjah Mada. Mahasiswa dari berbagai fakultas tinggal bersama warga selama sekitar 50 hari, belajar dari desa, dan menjalankan program yang dirancang bersama pemerintah daerah serta masyarakat.",
+    misi: [
+      "Mengoptimalkan potensi lokal lewat agribisnis padi, kelapa, dan ternak kecil.",
+      "Memperkuat UMKM pangan: mutu, izin PIRT dan halal, kemasan, dan pemasaran digital.",
+      "Meningkatkan kualitas SDM lewat keaksaraan, literasi keuangan dan digital, serta keterampilan kerja.",
+      "Mendukung keluarga sehat lewat gizi seimbang pangan lokal, posyandu, dan PHBS.",
+      "Menguatkan kelembagaan desa dan memastikan program berlanjut setelah KKN."
+    ],
     tema: "Penguatan Ekonomi Desa Peri-Urban Berbasis Rantai Nilai Agribisnis dan Industri Pangan Rumah Tangga yang Inklusif dan Berkelanjutan di Koridor Mataram–Narmada",
     visi: "Mendorong penguatan ekonomi Desa Keru dan Desa Mekarsari melalui rantai nilai agribisnis dan industri pangan rumah tangga yang terhubung, didukung sumber daya manusia yang berdaya, keluarga yang sehat, serta lingkungan dan tata kelola desa yang baik."
   },
@@ -31,7 +53,7 @@ window.NN = {
     nama: "Dr. Ir. Aji Praba Baskara, S.Pt., IPM",
     peran: "Dosen Pembimbing Lapangan",
     asal: "Fakultas Peternakan UGM · Departemen Nutrisi dan Makanan Ternak",
-    foto: "", // isi link foto beliau, misal "assets/img/dpl.webp"
+    foto: "https://lh3.googleusercontent.com/d/1xLx3wvURdaf4SFYHmiMHrQX5ZY7GW1aa=w600",
     bio: "Dosen Fakultas Peternakan UGM dengan keahlian nutrisi dan makanan ternak (Animal Nutrition and Feed Science). Penelitiannya berfokus pada peningkatan kualitas nutrisi, efisiensi pakan, dan pemanfaatan bahan baku lokal untuk produktivitas ternak.",
     fokus: ["Pakan alternatif", "Bahan alami sebagai imbuhan pakan", "Efisiensi nutrisi unggas", "Kemandirian pakan berbasis potensi lokal"],
     pengabdian: [
@@ -305,11 +327,11 @@ window.NN = {
     { nama: "Stefy Mesyananda Adritia", prodi: "Biologi", fak: "Fakultas Biologi", klaster: "Saintek", divisi: "Humpub", drive: "1Sogd5jvXBue9qsfoZ2D2U8fhii21C1hL" },
     { nama: "Dinda Ashilah Putri Kusnan", prodi: "Kedokteran", fak: "FKKMK", klaster: "Medika", divisi: "Humpub", drive: "1Yi17-ekrewXKrx40dcf4YBXLFDi3bfT0" },
     { nama: "Bayu Rahmat Kurnia", prodi: "Teknologi Informasi", fak: "Fakultas Teknik", klaster: "Saintek", divisi: "DDD", drive: "13nvkge91dR9W_MnTBvIcAblnLW3b-99h" },
-    { nama: "Rayhan Ahmad Darmawan", prodi: "Teknik Fisika", fak: "Fakultas Teknik", klaster: "Saintek", divisi: "DDD", drive: "" },
+    { nama: "Rayhan Ahmad Darmawan", prodi: "Teknik Fisika", fak: "Fakultas Teknik", klaster: "Saintek", divisi: "DDD", drive: "18nU0Aqm1DepTfYq8ZLYGjAfklx-kfCMl" },
     { nama: "Rafi Pradipa", prodi: "Kartografi dan Penginderaan Jauh", fak: "Fakultas Geografi", klaster: "Saintek", divisi: "Perlogtrans", drive: "12FRGU2WKY2zlQwfp8-590vL3PFovOweP" },
     { nama: "Shallom Gracia Natali Anantya", prodi: "Psikologi", fak: "Fakultas Psikologi", klaster: "Soshum", divisi: "Sponsorship", drive: "" }
   ],
-  targetAnggota: 25
+  targetAnggota: 20 // ubah kalau anggota bertambah; kotak "menyusul" muncul otomatis
 };
 
 window.NN.tim.forEach(m => { m.foto = m.foto || drive(m.drive); });

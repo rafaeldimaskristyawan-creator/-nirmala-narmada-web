@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nirmala Narmada · KKN-PPM UGM Periode II 2027</title>
-  <meta name="description" content="Tim KKN-PPM UGM Nirmala Narmada di Desa Keru dan Desa Mekarsari, Kecamatan Narmada, Lombok Barat. Menghubungkan sawah, dapur, dan pasar dalam satu rantai nilai.">
+  <meta name="description" content="KKN-PPM UGM Nirmala Narmada di Desa Keru dan Desa Mekarsari, Kecamatan Narmada, Lombok Barat, NTB. Penguatan ekonomi desa peri-urban di koridor Mataram–Narmada.">
   <meta name="theme-color" content="#FFF4D6">
   <meta property="og:title" content="Nirmala Narmada · KKN-PPM UGM 2027">
   <meta property="og:description" content="Dari sawah Keru, lewat dapur Mekarsari, sampai ke pasar Mataram.">
@@ -23,11 +23,13 @@
   <a class="skip" href="#utama">Lewati ke isi</a>
 
   <header class="top" id="top">
-    <a href="#beranda" class="logo" aria-label="Nirmala Narmada, kembali ke awal"><span class="lockup"><img src="assets/img/emblem.webp" alt="" width="682" height="702"><span class="wm"><b>Nirmala</b><b>Narmada</b></span></span></a>
+    <a href="#beranda" class="logo" aria-label="Nirmala Narmada, kembali ke awal">
+      <img src="assets/img/logo-navy.png" alt="Nirmala Narmada" width="688" height="239">
+    </a>
     <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="#tema">Tema</a>
       <a href="#rantai">Rantai Nilai</a>
       <a href="#desa">Desa</a>
-      <a href="#alur">Alur</a>
       <a href="#program">Program</a>
       <a href="#festival">Festival</a>
       <a href="#mitra">Mitra</a>
@@ -37,11 +39,10 @@
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
   </header>
 
-  <!-- Menu HP: lembar dari bawah -->
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-in">
-      <a href="#rantai">Rantai Nilai</a><a href="#desa">Dua Desa</a><a href="#alur">Alur 7 Minggu</a>
-      <a href="#program">Program Kerja</a><a href="#festival">Narmada Festival</a><a href="#mitra">Jadi Mitra</a><a href="#tim">Tim</a><a href="#kontak">Hubungi kami</a>
+      <a href="#tema">Tema</a><a href="#rantai">Rantai Nilai</a><a href="#desa">Dua Desa</a><a href="#alur">Alur 7 Minggu</a>
+      <a href="#program">Program Kerja</a><a href="#festival">Narmada Festival</a><a href="#mitra">Jadi Mitra</a><a href="#tim">Tim</a><a href="#kontak">Kontak</a>
     </div>
   </div>
 
@@ -50,16 +51,16 @@
     <section class="hero" id="beranda">
       <div class="hero-grid wrap">
         <div class="hero-text">
-          <p class="kicker"><span class="dot"></span><span id="heroKicker">KKN-PPM UGM Periode II · 19 Juni – 7 Agustus 2027</span></p>
-          <h1>Dari sawah <em class="c-teal">Keru</em>, lewat dapur <em class="c-jingga">Mekarsari</em>, sampai ke pasar Mataram.</h1>
-          <p class="lead">Kami mahasiswa lintas fakultas Universitas Gadjah Mada yang akan tinggal di Kecamatan Narmada, Lombok Barat. Bersama warga, kami ingin hasil tani dan olahan pangan desa bernilai lebih, keluarga lebih sehat, dan programnya tetap berjalan setelah kami pulang.</p>
+          <p class="kicker"><span class="dot"></span><span>KKN-PPM UGM Periode II · 19 Juni – 7 Agustus 2027</span></p>
+          <h1 class="split">Dari sawah <em class="c-teal">Keru</em>, lewat dapur <em class="c-jingga">Mekarsari</em>, sampai ke pasar Mataram.</h1>
+          <p class="lead">Kami mahasiswa lintas fakultas Universitas Gadjah Mada yang akan tinggal di Desa Keru dan Desa Mekarsari, Kecamatan Narmada, Kabupaten Lombok Barat, Nusa Tenggara Barat.</p>
           <div class="cta">
-            <a href="#program" class="btn btn-jingga">Lihat program kerja</a>
-            <a href="#festival" class="btn btn-line">Narmada Festival</a>
+            <a href="#tema" class="btn btn-jingga">Kenali tema kami</a>
+            <a href="#mitra" class="btn btn-line">Lihat proposal</a>
           </div>
           <div class="countdown" id="countdown" aria-live="polite"></div>
         </div>
-        <div class="hero-art" aria-hidden="true">
+        <div class="hero-art" id="heroArt" aria-hidden="true">
           <svg class="ring" viewBox="0 0 400 400">
             <defs><path id="circ" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
             <text><textPath href="#circ">NIRMALA NARMADA ✦ DESA KERU ✦ DESA MEKARSARI ✦ LOMBOK BARAT ✦ KKN-PPM UGM 2027 ✦</textPath></text>
@@ -69,21 +70,56 @@
         </div>
       </div>
       <div class="ribbon" aria-hidden="true"></div>
-      <div class="ticker" aria-label="Angka penting kedua desa">
-        <div class="ticker-track" id="ticker"></div>
+      <div class="ticker" aria-label="Angka penting kedua desa"><div class="ticker-track" id="ticker"></div></div>
+    </section>
+
+    <!-- TEMA & TENTANG KKN-PPM -->
+    <section class="band tema" id="tema">
+      <div class="wrap">
+        <p class="label">Tema KKN-PPM UGM 2027</p>
+        <p class="tema-text" id="temaText"></p>
+        <div class="tema-grid">
+          <article class="tema-card">
+            <h3>Apa itu KKN-PPM?</h3>
+            <p id="kknppm"></p>
+          </article>
+          <article class="tema-card loc">
+            <h3>Di mana kami?</h3>
+            <p>Desa Keru dan Desa Mekarsari, Kecamatan Narmada, Kabupaten Lombok Barat, Provinsi Nusa Tenggara Barat.</p>
+            <dl class="loc-facts" id="locFacts"></dl>
+          </article>
+        </div>
+        <div class="misi">
+          <div class="misi-head">
+            <h3>Visi dan lima misi</h3>
+            <p id="visi"></p>
+          </div>
+          <div class="misi-list" id="misi" role="tablist" aria-label="Misi"></div>
+        </div>
       </div>
     </section>
 
-    <!-- RANTAI NILAI -->
-    <section class="band navy" id="rantai">
-      <div class="wrap">
-        <div class="head">
-          <p class="label">Rantai nilai</p>
-          <h2>Satu koridor, tiga simpul.</h2>
-          <p class="sub">Keru menanam, Mekarsari mengolah, Mataram membeli. Pilih simpul untuk melihat perannya.</p>
+    <!-- RANTAI NILAI: perjalanan bergulir -->
+    <section class="journey" id="rantai">
+      <div class="journey-pin">
+        <div class="wrap journey-in">
+          <div class="journey-copy">
+            <p class="label light">Rantai nilai</p>
+            <h2>Hasil desa menempuh <br>perjalanan pendek.</h2>
+            <p class="j-hint">Teruskan menggulir untuk mengikuti perjalanannya.</p>
+            <div class="j-stop" id="jStop" aria-live="polite"></div>
+          </div>
+          <div class="journey-map" aria-hidden="true">
+            <svg viewBox="0 0 600 520" id="jSvg">
+              <path class="j-road-bg" d="M520 470 C 420 440, 470 330, 360 300 S 200 330, 190 230 S 120 90, 70 60"/>
+              <path class="j-road" id="jRoad" d="M520 470 C 420 440, 470 330, 360 300 S 200 330, 190 230 S 120 90, 70 60"/>
+              <g class="j-node" data-n="0" transform="translate(520 470)"><circle r="30"/><text y="6">Keru</text></g>
+              <g class="j-node" data-n="1" transform="translate(360 300)"><circle r="30"/><text y="6">Mekarsari</text></g>
+              <g class="j-node" data-n="2" transform="translate(70 60)"><circle r="30"/><text y="6">Mataram</text></g>
+              <circle class="j-cart" id="jCart" r="11"/>
+            </svg>
+          </div>
         </div>
-        <div class="chain" role="tablist" aria-label="Simpul rantai nilai" id="chain"></div>
-        <div class="chain-panel" id="chainPanel" role="tabpanel" aria-live="polite"></div>
       </div>
     </section>
 
@@ -93,7 +129,7 @@
         <div class="head">
           <p class="label">Lokasi</p>
           <h2>Dua desa yang saling melengkapi.</h2>
-          <p class="sub">Gulir pelan-pelan. Peta akan terbang dari Kota Mataram ke Mekarsari, lalu ke Keru. Angka berasal dari Profil Desa 2025 yang diolah Bapperida Lombok Barat.</p>
+          <p class="sub">Gulir pelan-pelan, peta ikut berpindah dari koridor Mataram–Narmada ke Mekarsari, lalu ke Keru.</p>
         </div>
         <div class="story">
           <div class="map-col">
@@ -108,11 +144,11 @@
             <article class="step intro" data-step="overview">
               <p class="role">Koridor</p>
               <h3>Mataram → Narmada</h3>
-              <p>Narmada adalah penyangga Kota Mataram yang tumbuh cepat sebagai kawasan permukiman, perdagangan, dan jasa, tetapi tetap bertumpu pada sawah beririgasi dan usaha rumah tangga. Garis emas di peta menandai koridor yang kami hubungkan.</p>
+              <p>Narmada adalah penyangga Kota Mataram yang tumbuh cepat sebagai kawasan permukiman, perdagangan, dan jasa, tetapi tetap bertumpu pada sawah beririgasi dan usaha rumah tangga.</p>
             </article>
           </div>
         </div>
-        <p class="note">Sumber: Bapperida Kabupaten Lombok Barat (2026), lampiran surat penempatan, diolah dari Profil Desa 2025.</p>
+        <p class="note">Sumber angka desa: Bapperida Kabupaten Lombok Barat (2026), diolah dari Profil Desa 2025.</p>
       </div>
     </section>
 
@@ -122,7 +158,7 @@
         <div class="head">
           <p class="label">Alur kerja</p>
           <h2>Tujuh minggu, empat langkah.</h2>
-          <p class="sub">Setiap program berjalan dengan ritme yang sama: belajar bersama, berlatih, menguatkan, lalu merayakan.</p>
+          <p class="sub">Belajar bersama, berlatih, menguatkan, lalu merayakan.</p>
         </div>
         <ol class="phases" id="phases"></ol>
         <div class="weeks" id="weeks" aria-hidden="true"></div>
@@ -135,12 +171,12 @@
         <div class="head">
           <p class="label">Program kerja <span class="pill">Tentatif</span></p>
           <h2>Empat klaster, satu arah.</h2>
-          <p class="sub">Kami tampilkan tiga program utama tiap klaster. Program lain ada di bawahnya, tinggal ketuk untuk membaca rinciannya.</p>
+          <p class="sub">Tiga program utama per klaster. Program lain ada di bawahnya, ketuk untuk membaca.</p>
         </div>
         <div class="ktabs" id="kTabs" role="tablist" aria-label="Pilih klaster"></div>
         <div class="kpanel" id="kPanel" role="tabpanel"></div>
         <div class="sdg-x">
-          <p class="mini">Atau telusuri lewat tujuan SDGs. Ketuk angka untuk melihat program yang berkontribusi.</p>
+          <p class="mini">Telusuri lewat tujuan SDGs. Ketuk angka untuk melihat program yang berkontribusi.</p>
           <div class="sdg-grid" id="sdgGrid"></div>
           <div class="sdg-out" id="sdgOut" aria-live="polite"></div>
         </div>
@@ -165,11 +201,18 @@
     <!-- MITRA -->
     <section class="band mitra" id="mitra">
       <div class="wrap">
-        <div class="mitra-hero">
-          <p class="open"><span class="dot"></span>Terbuka untuk kemitraan 2027</p>
-          <h2>Tumbuhkan desa bersama kami.</h2>
-          <p class="sub">Dukungan mitra dipakai langsung untuk sarana program kerja dan Narmada Festival. Pilih paket di bawah untuk melihat ke mana dana mengalir dan apa yang mitra dapatkan.</p>
-          <div class="cta center"><a class="btn btn-jingga" id="mitraMail" href="#">Minta proposal lengkap</a><a class="btn btn-line" href="#kontak">Hubungi tim</a></div>
+        <div class="proposal">
+          <div class="proposal-l">
+            <p class="open"><span class="dot"></span>Terbuka untuk kemitraan 2027</p>
+            <h2>Tumbuhkan desa bersama kami.</h2>
+            <p class="sub">Dukungan mitra dipakai langsung untuk sarana program kerja dan Narmada Festival. Semua rincian paket, alokasi dana, dan kontraprestasi ada di proposal.</p>
+            <div class="cta">
+              <a class="btn btn-jingga" id="pDownload" href="#" download>Unduh proposal (PDF)</a>
+              <a class="btn btn-line" id="pView" href="#" target="_blank" rel="noopener">Lihat di Google Drive</a>
+            </div>
+            <p class="mini" id="pSize"></p>
+          </div>
+          <div class="narahubung" id="narahubung"></div>
         </div>
         <div class="benefits" id="benefits"></div>
         <div class="tier">
@@ -177,7 +220,7 @@
           <div class="tier-body">
             <div class="tier-money">
               <small>Nilai paket</small>
-              <b id="tierVal">Rp5.000.000</b>
+              <b id="tierVal">Rp0</b>
               <div class="alloc-bar" id="allocBar" aria-hidden="true"></div>
               <ul class="alloc" id="alloc"></ul>
             </div>
@@ -210,16 +253,27 @@
     </section>
   </main>
 
-  <!-- KONTAK -->
+  <!-- FOOTER -->
   <footer class="foot" id="kontak">
     <div class="ribbon thin" aria-hidden="true"></div>
-    <div class="wrap foot-in">
-      <div>
-        <span class="lockup big" aria-label="Nirmala Narmada"><img src="assets/img/emblem.webp" alt="" width="682" height="702"><span class="wm"><b>Nirmala</b><b>Narmada</b><small>KKN-PPM UGM Periode II 2027</small></span></span>
-        <h2>Mari tumbuh bersama.</h2>
-        <p class="sub">Terbuka untuk kolaborasi program, sponsorship Narmada Festival, dan liputan. Kirim pesan, kami balas secepatnya.</p>
+    <div class="wrap foot-cta">
+      <h2>Mari tumbuh bersama.</h2>
+      <a class="btn btn-jingga" id="footWa" href="#" target="_blank" rel="noopener">Chat Humas via WhatsApp</a>
+    </div>
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img src="assets/img/logo-light.png" alt="Nirmala Narmada, KKN-PPM UGM Periode II 2027" width="688" height="239">
+        <p>KKN-PPM UGM 2027 Desa Keru &amp; Desa Mekarsari, Kec. Narmada, Kab. Lombok Barat, Nusa Tenggara Barat.</p>
+        <div class="socials" id="footSos"></div>
       </div>
-      <div class="contact" id="contact"></div>
+      <nav class="foot-nav" aria-label="Navigasi bawah">
+        <h4>Navigasi</h4>
+        <a href="#beranda">Beranda</a><a href="#tema">Tema</a><a href="#desa">Lokasi</a><a href="#program">Program Kerja</a><a href="#festival">Narmada Festival</a><a href="#mitra">Proposal</a><a href="#tim">Tim</a>
+      </nav>
+      <div class="foot-contact">
+        <h4>Kontak</h4>
+        <ul id="footContact"></ul>
+      </div>
     </div>
     <div class="wrap foot-bot">
       <span>© 2027 Nirmala Narmada · KKN-PPM Universitas Gadjah Mada</span>
@@ -227,13 +281,11 @@
     </div>
   </footer>
 
-  <!-- Laci detail program -->
   <div class="scrim" id="scrim" hidden></div>
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
     <button class="x" id="dClose" aria-label="Tutup">✕</button>
     <div id="dBody"></div>
   </aside>
-
   <div class="toast" id="toast" role="status" hidden></div>
 
   <script src="js/data.js"></script>
