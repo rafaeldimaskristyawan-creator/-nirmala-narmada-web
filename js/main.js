@@ -5,6 +5,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const gmail = (to, sub = "", cc = "") => "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + (cc ? "&cc=" + encodeURIComponent(cc) : "") + (sub ? "&su=" + encodeURIComponent(sub) : "");
   const initials = n => n.replace(/[^A-Za-z ]/g, "").split(" ").filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase();
 
   /* ---------- Header & menu HP ---------- */
@@ -92,6 +93,7 @@
   const steps = $("#villages");
   steps.insertAdjacentHTML("beforeend", D.desa.map(d => `
     <article class="step ${d.id}" data-step="${d.id}">
+      <div class="ill" aria-hidden="true">${(d.id === "keru" ? ["padi", "kelapa", "ayam"] : ["keripik"]).map(n => `<img src="assets/img/fig/${n}.webp" alt="" loading="lazy">`).join("")}</div>
       <p class="role">${esc(d.peran)}</p>
       <h3>${esc(d.nama)}</h3>
       <ul class="meta"><li>${esc(d.penduduk)}</li>${d.luas ? `<li>Luas ${esc(d.luas)}</li>` : ""}</ul>
@@ -127,9 +129,17 @@
   };
   if (window.L) {
     map = L.map("map", { scrollWheelZoom: false, zoomControl: false, attributionControl: true }).setView(views.overview.c, views.overview.z);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>', subdomains: "abcd", maxZoom: 19
-    }).addTo(map);
+    const base = {
+      peta: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: '&copy; kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 }),
+      satelit: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Citra &copy; Esri, Maxar, Earthstar Geographics", maxZoom: 19 })
+    };
+    base.peta.addTo(map);
+    $("#mapLayer").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      $$("#mapLayer button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      Object.values(base).forEach(l => map.removeLayer(l)); base[b.dataset.l].addTo(map);
+      $("#mapSrc").textContent = b.dataset.l === "peta" ? "Peta dasar: OpenStreetMap" : "Citra satelit: Esri World Imagery";
+    });
     L.polyline([MATARAM, D.desa[1].koordinat, NARMADA, D.desa[0].koordinat], { color: "#B86226", weight: 4, opacity: .9, className: "corridor" }).addTo(map);
     [["Kota Mataram", MATARAM], ["Narmada", NARMADA]].forEach(([n, c]) =>
       L.circleMarker(c, { radius: 5, color: "#12233F", weight: 2, fillColor: "#FFEFAE", fillOpacity: 1 }).bindTooltip(n, { permanent: true, direction: "top", className: "kota", offset: [0, -6] }).addTo(map));
@@ -163,24 +173,24 @@
   const K = Object.keys(D.klaster);
   const kWarna = { Saintek: "#1f5fa8", Soshum: "#b86226", Agro: "#1f7a5a", Medika: "#c8203f" };
   const kIntro = {
-    Saintek: "Pemetaan, data, dan sistem informasi yang bisa terus dipakai desa.",
+    Saintek: "Sampah, air, penerangan jalan, kesiapsiagaan, dan data desa yang bisa terus dipakai.",
     Soshum: "Usaha warga, literasi, dan kesiapan kerja generasi muda.",
     Agro: "Ternak sehat, limbah jadi berguna, dan kelapa bernilai tambah.",
     Medika: "Skrining, edukasi obat dan gizi, serta kesehatan remaja."
   };
   const cardHTML = p => {
     const i = D.program.indexOf(p);
-    return `<button class="card" data-k="${esc(p.klaster)}" data-i="${i}" aria-haspopup="dialog">
+    return `<button class="card" data-k="${esc(p.klaster)}" data-i="${i}" >
       <span class="row"><span class="kl">${esc(p.klaster)}${p.lintas.length ? " + lintas klaster" : ""}</span><span class="desa-chip">${esc(p.desa)}</span></span>
       <span class="h">${esc(p.kode)}</span><span class="nm">${esc(p.nama)}</span><span class="tx">${esc(p.teks)}</span>
-      <span class="sdgs">${p.sdg.map(n => `<span class="sdg">SDG ${n}</span>`).join("")}</span></button>`;
+      <span class="sdgs">${p.sdg.map(n => `<img class="sdg-i" src="assets/img/sdg/${n}.webp" alt="SDG ${n}" loading="lazy">`).join("")}</span><span class="more">Buka halaman program →</span></button>`;
   };
   $("#kTabs").innerHTML = K.map((k, i) => `<button class="ktab" role="tab" data-k="${k}" style="--k:${kWarna[k]}" aria-selected="${i === 0}"><b>${esc(k)}</b><small>${D.program.filter(p => p.klaster === k).length} program</small></button>`).join("");
   const showK = k => {
     $$(".ktab").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
     const list = D.program.filter(p => p.klaster === k), feat = list.filter(p => p.unggulan), rest = list.filter(p => !p.unggulan);
     const panel = $("#kPanel"); panel.style.setProperty("--k", kWarna[k]); panel.dataset.k = k;
-    panel.innerHTML = `<div class="kintro fade"><h3>${esc(D.klaster[k])}</h3><p>${esc(kIntro[k])}</p></div>
+    panel.innerHTML = `<div class="kintro fade" style="--band:url(/assets/img/fig/band-${k.toLowerCase()}.webp)"><div><h3>${esc(D.klaster[k])}</h3><p>${esc(kIntro[k])}</p></div><span class="kcount"><b>${list.length}</b> program</span></div>
       <div class="feat fade">${feat.map(cardHTML).join("")}</div>
       ${rest.length ? `<div class="others"><p>Program lain di klaster ${esc(k)}</p><div class="chips">${rest.map(p => `<button class="chip" data-i="${D.program.indexOf(p)}" style="--k:${kWarna[k]}">${esc(p.kode)}</button>`).join("")}</div></div>` : ""}`;
   };
@@ -188,10 +198,10 @@
   showK(K[0]);
 
   // Penjelajah SDGs
-  const sdgNama = { 1: "Tanpa Kemiskinan", 2: "Tanpa Kelaparan", 3: "Kehidupan Sehat dan Sejahtera", 4: "Pendidikan Berkualitas", 5: "Kesetaraan Gender", 6: "Air Bersih dan Sanitasi", 8: "Pekerjaan Layak dan Pertumbuhan Ekonomi", 9: "Industri, Inovasi, dan Infrastruktur", 10: "Berkurangnya Kesenjangan", 12: "Konsumsi dan Produksi Bertanggung Jawab", 13: "Penanganan Perubahan Iklim", 14: "Ekosistem Lautan", 15: "Ekosistem Daratan", 16: "Perdamaian, Keadilan, Kelembagaan", 17: "Kemitraan untuk Tujuan" };
-  const sdgWarna = { 1: "#E5243B", 2: "#DDA63A", 3: "#4C9F38", 4: "#C5192D", 5: "#FF3A21", 6: "#26BDE2", 8: "#A21942", 9: "#FD6925", 10: "#DD1367", 12: "#BF8B2E", 13: "#3F7E44", 14: "#0A97D9", 15: "#56C02B", 16: "#00689D", 17: "#19486A" };
+  const sdgNama = { 1: "Tanpa Kemiskinan", 2: "Tanpa Kelaparan", 3: "Kehidupan Sehat dan Sejahtera", 4: "Pendidikan Berkualitas", 5: "Kesetaraan Gender", 6: "Air Bersih dan Sanitasi", 7: "Energi Bersih dan Terjangkau", 8: "Pekerjaan Layak dan Pertumbuhan Ekonomi", 9: "Industri, Inovasi, dan Infrastruktur", 10: "Berkurangnya Kesenjangan", 11: "Kota dan Permukiman Berkelanjutan", 12: "Konsumsi dan Produksi Bertanggung Jawab", 13: "Penanganan Perubahan Iklim", 14: "Ekosistem Lautan", 15: "Ekosistem Daratan", 16: "Perdamaian, Keadilan, Kelembagaan", 17: "Kemitraan untuk Tujuan" };
+  const sdgWarna = { 1: "#E5243B", 2: "#DDA63A", 3: "#4C9F38", 4: "#C5192D", 5: "#FF3A21", 6: "#26BDE2", 7: "#FCC30B", 8: "#A21942", 9: "#FD6925", 10: "#DD1367", 11: "#FD9D24", 12: "#BF8B2E", 13: "#3F7E44", 14: "#0A97D9", 15: "#56C02B", 16: "#00689D", 17: "#19486A" };
   const used = [...new Set(D.program.flatMap(p => p.sdg))].sort((a, b) => a - b);
-  $("#sdgGrid").innerHTML = used.map(n => `<button class="sdg-b" aria-pressed="false" data-n="${n}" style="--c:${sdgWarna[n] || "#12233F"}" title="SDG ${n}: ${esc(sdgNama[n] || "")}">${n}</button>`).join("");
+  $("#sdgGrid").innerHTML = used.map(n => `<button class="sdg-b" aria-pressed="false" data-n="${n}" style="--c:${sdgWarna[n] || "#12233F"}" title="SDG ${n}: ${esc(sdgNama[n] || "")}"><img src="assets/img/sdg/${n}.webp" alt="SDG ${n}: ${esc(sdgNama[n] || "")}" loading="lazy"></button>`).join("");
   $("#sdgGrid").addEventListener("click", e => {
     const b = e.target.closest(".sdg-b"); if (!b) return;
     const on = b.getAttribute("aria-pressed") !== "true";
@@ -229,9 +239,7 @@
   };
   $("#program").addEventListener("click", e => {
     const c = e.target.closest(".card, .chip"); if (!c || c.dataset.i == null) return;
-    const p = D.program[+c.dataset.i];
-    drawerList = D.program.map((x, i) => i).filter(i => D.program[i].klaster === p.klaster);
-    openDrawer(+c.dataset.i);
+    window.NNX.open(+c.dataset.i);
   });
   $("#dClose").onclick = closeDrawer; scrim.onclick = closeDrawer;
   drawer.addEventListener("click", e => {
@@ -241,7 +249,7 @@
   });
   addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
-    if (!drawer.hidden) closeDrawer(); else if (!sheet.hidden) setSheet(false);
+    if (window.NNX?.isOpen()) window.NNX.close(); else if (!drawer.hidden) closeDrawer(); else if (!sheet.hidden) setSheet(false);
   });
 
   /* ---------- Festival ---------- */
@@ -299,30 +307,30 @@
   const u = D.unit;
   $("#footSos").innerHTML = `<a href="${esc(u.instagram.url)}" target="_blank" rel="noopener" aria-label="Instagram ${esc(u.instagram.handle)}">${svg("ig")}</a>
     <a href="${esc(u.tiktok.url)}" target="_blank" rel="noopener" aria-label="TikTok ${esc(u.tiktok.handle)}">${svg("tt")}</a>
-    <a href="mailto:${esc(u.email)}" aria-label="Surel">${svg("mail")}</a><span>${esc(u.instagram.handle)}</span>`;
+    <a href="${gmail(u.email)}" target="_blank" rel="noopener" aria-label="Kirim surel lewat Gmail">${svg("mail")}</a><span>${esc(u.instagram.handle)}</span>`;
   $("#footContact").innerHTML = `
     <li>${svg("pin")}<span>Kecamatan Narmada, Kabupaten Lombok Barat, Provinsi Nusa Tenggara Barat.</span></li>
-    <li>${svg("mail")}<span><a href="mailto:${esc(u.email)}">${esc(u.email)}</a></span></li>
+    <li>${svg("mail")}<span><a href="${gmail(u.email, "Halo Nirmala Narmada")}" target="_blank" rel="noopener">${esc(u.email)}</a></span></li>
     <li>${svg("wa")}<span><b>Hubungan Masyarakat:</b><br><a href="${esc(u.humas.wa)}" target="_blank" rel="noopener">${esc(u.humas.telp)} (${esc(u.humas.nama)})</a></span></li>`;
   $("#footWa").href = u.humas.wa;
   const toast = msg => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); };
-  const copy = async (txt, label) => { try { await navigator.clipboard.writeText(txt); toast(label + " disalin"); } catch { location.href = "mailto:" + txt; } };
+  const copy = async (txt, label) => { try { await navigator.clipboard.writeText(txt); toast(label + " disalin"); } catch { open(gmail(txt), "_blank"); } };
 
   /* ---------- Kemitraan ---------- */
   const M = D.mitra, rp = n => "Rp" + n.toLocaleString("id-ID");
   const tWarna = ["#D08B5B", "#C9CED6", "#E6C35C", "#B9D3D6", "#9FE3F0"];
   const aWarna = ["#5B8FD6", "#E89C66", "#5DBB8E", "#E8607C", "#FFEFAE"], aNama = ["Saintek", "Soshum", "Agro", "Medika", "Narmada Festival"];
   $("#benefits").innerHTML = M.manfaat.map((m, i) => `<div class="benefit rv"><span class="n">${i + 1}</span><b>${esc(m.judul)}</b><p>${esc(m.teks)}</p></div>`).join("");
-  $("#tierTabs").innerHTML = M.paket.map((p, i) => `<button role="tab" aria-selected="${i === 2}" data-i="${i}" style="--t:${tWarna[i]}">${esc(p.nama)}</button>`).join("");
+  $("#tierTabs").innerHTML = M.paket.map((p, i) => `<button role="tab" aria-selected="${i === 2}" data-i="${i}" style="--t:${tWarna[i]}"><img src="assets/img/fig/tier-${p.nama.toLowerCase()}.png" alt="" width="44" height="44"><span>${esc(p.nama)}</span></button>`).join("");
   const showTier = i => {
     const p = M.paket[i];
     $$("#tierTabs button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
     const from = parseInt($("#tierVal").dataset.v || "0"), t0 = performance.now();
     const step = now => { const k = Math.min(1, (now - t0) / 600); $("#tierVal").textContent = rp(Math.round(from + (p.nilai - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
-    $("#tierVal").dataset.v = p.nilai; reduce ? $("#tierVal").textContent = rp(p.nilai) : requestAnimationFrame(step);
+    $("#tierVal").dataset.v = p.nilai; $("#tierPlus").hidden = !p.plus; $("#tierEmb").src = `assets/img/fig/tier-${p.nama.toLowerCase()}.png`; reduce ? $("#tierVal").textContent = rp(p.nilai) : requestAnimationFrame(step);
     const tot = p.alokasi.reduce((a, b) => a + b, 0);
     $("#allocBar").innerHTML = p.alokasi.map((v, k) => `<i style="width:${v / tot * 100}%;background:${aWarna[k]}"></i>`).join("");
-    $("#alloc").innerHTML = p.alokasi.map((v, k) => `<li><i style="background:${aWarna[k]}"></i><span>${aNama[k]}</span><span>${rp(v)}</span></li>`).join("");
+    $("#alloc").innerHTML = p.alokasi.map((v, k) => `<li><i style="background:${aWarna[k]}"></i><span>${aNama[k]}<small>${esc(p.guna?.[k] || "")}</small></span><span>${rp(v)}</span></li>`).join("");
     $("#perks").innerHTML = M.benefit.map(([n, v]) => `<li class="${v[i] ? "" : "no"}"><span>${esc(n)}</span><em>${esc(v[i] || "–")}</em></li>`).join("");
   };
   $("#tierTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showTier(+b.dataset.i); });
@@ -333,12 +341,15 @@
   $("#pDownload").href = P.unduh; $("#pView").href = P.lihat; $("#pSize").textContent = P.judul + " · " + P.ukuran;
   $("#pDownload").addEventListener("click", () => toast("Unduhan dimulai. File cukup besar, mohon tunggu."));
   $("#narahubung").innerHTML = `<p class="nh-t">Narahubung sponsorship</p>
-    <div class="nh-card"><span class="nh-av">SG</span><div><b>${esc(S.nama)}</b><span>${esc(S.peran)}</span></div></div>
+    <div class="nh-card"><span class="nh-av">${(() => { const m = D.tim.find(t => t.nama === S.nama); return m?.drive ? `<img src="${D.drive ? D.drive(m.drive) : "https://lh3.googleusercontent.com/d/" + m.drive + "=w300"}" alt="Foto ${esc(S.nama)}" referrerpolicy="no-referrer" onerror="this.replaceWith('SG')">` : "SG"; })()}</span><div><b>${esc(S.nama)}</b><span>${esc(S.peran)}</span></div></div>
     <button class="nh-row" id="cpS" type="button">${svg("mail")}<span><small>Surel narahubung</small>${esc(S.email)}</span><em>Salin</em></button>
     <button class="nh-row" id="cpT" type="button">${svg("mail")}<span><small>Surel tim</small>${esc(u.email)}</span><em>Salin</em></button>
-    <a class="nh-mail" href="mailto:${esc(S.email)}?cc=${esc(u.email)}&subject=${encodeURIComponent("Kerja sama sponsorship Nirmala Narmada 2027")}">Kirim surel sekarang →</a>`;
+    <a class="nh-mail" href="${gmail(S.email, "Kerja sama sponsorship Nirmala Narmada 2027", u.email)}" target="_blank" rel="noopener">Tulis surel di Gmail →</a>`;
   $("#cpS").onclick = () => copy(S.email, "Surel narahubung");
   $("#cpT").onclick = () => copy(u.email, "Surel tim");
+
+  window.NNX = Object.assign(window.NNX || {}, { goView, kWarna, sdgNama, sdgWarna, toast, gmail, esc, $, $$, reduce, rp });
+  window.NNX.ready?.();
 
   /* ---------- Kartu anggota: ketuk untuk detail ---------- */
   $("#team").addEventListener("click", e => { const m = e.target.closest(".mem:not(.ghost)"); if (m) m.classList.toggle("flip"); });

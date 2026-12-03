@@ -48,3 +48,10 @@ lalu buka http://localhost:3000.
 - Logo header/footer memakai gambar resmi: `assets/img/logo-navy.png` (atas) dan `logo-light.png` (bawah).
 - Tema, misi, penjelasan KKN-PPM, angka kecamatan, Humas, narahubung sponsor, dan link proposal ada di `js/data.js` bagian `unit`.
 - Ganti file proposal: ubah ID Drive di `unit.proposal.lihat` dan `unit.proposal.unduh`.
+
+## Catatan v5
+- Klik kartu program → halaman program sendiri (alamat `/?program=kode`, bisa dibagikan). Isinya: Masalah, Pendekatan, Coba sendiri, Dampak, Status, Pelaksanaan, Desa terkait, Sumber.
+- Target, indikator, dan cara monitoring tiap program ada di `window.NN.detail` (paling bawah `js/data.js`).
+- Demo "Coba sendiri" diatur di `js/program.js` bagian `DEMOS` (kunci = kode program). Program tanpa demo otomatis menampilkan alur kegiatan.
+- Foto, ilustrasi, lambang paket diambil dari Figma tim: `assets/img/fig/`. Ikon SDGs: `assets/img/sdg/`.
+- Paket sponsor mengikuti proposal final (Diamond Rp84.000.000+).

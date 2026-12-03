@@ -126,27 +126,31 @@ window.NN = {
      lintas: klaster lain yang ikut terlibat */
   program: [
     // SAINTEK
+    { unggulan: true, kode: "TUNTAS Sampah", nama: "Tertib Urunan dan Angkutan Sampah", klaster: "Saintek", lintas: ["Soshum"], desa: "Keru & Mekarsari", sdg: [11, 12],
+      teks: "Merapikan cara warga mengelola sampah rumah tangga, dari pemilahan di rumah sampai jadwal angkut dan iuran yang disepakati bersama.",
+      kegiatan: ["Pendataan timbulan dan titik sampah", "Edukasi pemilahan sampah rumah tangga", "Penyusunan jadwal angkut dan skema iuran", "Percontohan tong terpilah dan media sosialisasi"],
+      sasaran: "Rumah tangga, pemerintah desa, pengelola sampah dusun" },
+    { kode: "PELITA Desa", nama: "Penerangan Lintasan Tangguh", klaster: "Saintek", lintas: [], desa: "Keru & Mekarsari", sdg: [7, 11],
+      teks: "Mengkaji ruas jalan desa yang gelap pada malam hari, lalu membuat percontohan lampu jalan tenaga surya di titik prioritas.",
+      kegiatan: ["Pemetaan ruas jalan gelap", "Pengukuran intensitas cahaya", "Percontohan penerangan tenaga surya", "Panduan perawatan bersama warga"],
+      sasaran: "Pengguna jalan desa dan pemerintah desa" },
+    { kode: "JENDELA Narmada", nama: "Etalase Karya dan Informasi Desa Keru–Mekarsari", klaster: "Saintek", lintas: ["Soshum"], desa: "Keru & Mekarsari", sdg: [9, 17],
+      teks: "Platform informasi digital desa yang memuat potensi, produk, dan hasil program, sehingga bisa diteruskan oleh tim dan mitra berikutnya.",
+      kegiatan: ["Pengumpulan data dan dokumentasi desa", "Pembuatan etalase digital", "Pelatihan pengelola dari desa", "Serah terima ke pemerintah desa"],
+      sasaran: "Pemerintah desa, pelaku UMKM, karang taruna" },
+    { kode: "WASPADA Desa", nama: "Warga Siaga Panduan Darurat", klaster: "Saintek", lintas: ["Medika"], desa: "Keru & Mekarsari", sdg: [11, 13],
+      teks: "Meningkatkan kesiapsiagaan warga menghadapi kejadian darurat dan bencana terkait iklim lewat peta risiko dan panduan sederhana.",
+      kegiatan: ["Identifikasi bahaya di lingkungan desa", "Peta risiko dan jalur evakuasi", "Panduan darurat yang mudah dipahami", "Simulasi bersama warga"],
+      sasaran: "Warga, perangkat desa, relawan" },
+    { kode: "PUGAR Desa", nama: "Pulih dan Ganti Rupa Fasilitas Desa", klaster: "Saintek", lintas: [], desa: "Keru & Mekarsari", sdg: [11, 17],
+      teks: "Memperbaiki fasilitas publik desa agar layak dan aman dipakai, dikerjakan bersama warga dan pemerintah desa.",
+      kegiatan: ["Inventarisasi fasilitas yang perlu dipulihkan", "Penentuan prioritas bersama desa", "Perbaikan dan pengecatan", "Serah terima dan perawatan"],
+      sasaran: "Warga dan pemerintah desa" },
     { kode: "LENTERA PMI", nama: "Lensa Teritorial Keluarga Pekerja Migran Indonesia", klaster: "Saintek", lintas: ["Soshum"], desa: "Keru", sdg: [1, 10],
       teks: "Memetakan sebaran rumah tangga pekerja migran per dusun dan kondisi keluarga yang ditinggalkan, termasuk pemanfaatan remitansi.",
       kegiatan: ["Inventarisasi data PMI per dusun", "Survei 10–15 keluarga PMI", "Peta tematik dengan QGIS dan analisis deskriptif", "Validasi dan serah terima peta ke desa"],
       sasaran: "Keluarga PMI dan Pemerintah Desa Keru" },
-    { kode: "PINTAR", nama: "Pemetaan Industri dan Tenaga Kerja untuk Akses Rekrutmen", klaster: "Saintek", lintas: ["Soshum", "Agro"], desa: "Mekarsari", sdg: [8, 9, 10],
-      teks: "Mempertemukan pemuda yang belum bekerja dengan kebutuhan tenaga kerja di industri pangan rumahan.",
-      kegiatan: ["Pendataan pemuda dan kebutuhan industri", "Database dan peta peluang kerja", "Pelatihan keterampilan dasar", "Temu pemadanan dengan pelaku usaha"],
-      sasaran: "Pemuda Mekarsari, pelaku industri pangan, pemerintah desa" },
-    { unggulan: true, kode: "SIPANDU", nama: "Sistem Pemantauan Data Gizi Posyandu", klaster: "Saintek", lintas: ["Medika"], desa: "Mekarsari", sdg: [2, 3],
-      teks: "Alat sederhana yang mengolah data timbang posyandu menjadi status gizi balita dan daftar tindak lanjut bulanan untuk kader.",
-      kegiatan: ["Pemetaan alur kerja kader", "Validasi data bersama puskesmas", "Uji coba satu siklus penimbangan", "Pelatihan kader dan SOP"],
-      sasaran: "±192 balita dan kader posyandu Mekarsari" },
-    { unggulan: true, kode: "SIAP Edar", nama: "Standar, Izin, dan Administrasi Pangan Layak Edar", klaster: "Saintek", lintas: ["Soshum", "Agro", "Medika"], desa: "Mekarsari", sdg: [8, 12],
-      teks: "Pendampingan izin edar dan perbaikan label produk pangan rumah tangga, ditutup dengan pembentukan kader keamanan pangan desa.",
-      kegiatan: ["Inventarisasi produk dan status izin", "Basis data izin dan templat label", "Pendampingan pengajuan izin", "Pelatihan kader keamanan pangan"],
-      sasaran: "Pelaku usaha pangan rumah tangga Mekarsari" },
-    { kode: "Nirmakara", nama: "Nirmala Berkarya", klaster: "Saintek", lintas: ["Agro"], desa: "Keru", sdg: [2, 12],
-      teks: "Mengolah limbah kelapa menjadi pupuk organik bersama warga, lalu mengujinya di tanaman warga.",
-      kegiatan: ["Identifikasi limbah kelapa", "Edukasi penguraian bahan organik", "Praktik pembuatan pupuk", "Uji coba dan panduan penggunaan"],
-      sasaran: "Pengelola kebun kelapa, kelompok tani, PKK Keru" },
-    { kode: "SIRAM", nama: "Sistem Informasi dan Riset Air Masyarakat", klaster: "Saintek", lintas: ["Medika"], desa: "Mekarsari", sdg: [3, 6],
+    { unggulan: true, kode: "SIRAM", nama: "Sistem Informasi dan Riset Air Masyarakat", klaster: "Saintek", lintas: ["Medika"], desa: "Mekarsari", sdg: [3, 6],
       teks: "Mengukur kualitas air sumur warga, memetakannya, dan mengedukasi kaitan air dengan kesehatan.",
       kegiatan: ["Pengukuran parameter air sumur", "Peta persebaran kualitas air", "Edukasi air dan kesehatan", "Edukasi perlindungan sumber air"],
       sasaran: "Warga pengguna air sumur Mekarsari" },
@@ -154,10 +158,6 @@ window.NN = {
       teks: "Menghubungkan hasil tani Keru dengan kebutuhan bahan baku usaha pangan Mekarsari lewat peta dan direktori pemasok.",
       kegiatan: ["Pendataan bahan baku dan hasil panen", "Peta alur pasokan", "Direktori pemasok dan pembeli", "Temu usaha lintas desa"],
       sasaran: "Pelaku usaha Mekarsari, petani dan peternak Keru" },
-    { kode: "Aksara Berdaya", nama: "Aksi Bersama Mewujudkan Masyarakat Melek Aksara", klaster: "Saintek", lintas: ["Soshum"], desa: "Keru", sdg: [4],
-      teks: "Media belajar kreatif, sudut belajar, dan perpustakaan keliling untuk warga yang belum lancar membaca dan anak usia SD.",
-      kegiatan: ["Materi dan media belajar kreatif", "Sudut belajar dan pojok sains", "Perpustakaan keliling antardusun", "Pendampingan dan evaluasi"],
-      sasaran: "Warga belum lancar baca tulis dan anak SD Keru" },
 
     // SOSHUM
     { unggulan: true, kode: "GEMPITA UMKM", nama: "Gerakan Ekonomi Maju, Produktif, Tangguh UMKM", klaster: "Soshum", lintas: [], desa: "Keru & Mekarsari", sdg: [8, 9],
@@ -186,11 +186,11 @@ window.NN = {
       sasaran: "Pemuda yang belum bekerja dan pencari kerja" },
 
     // AGRO
-    { unggulan: true, kode: "GEMATER", nama: "Gerakan Edukasi, Mitigasi, serta Aksi Kesehatan Ternak", klaster: "Agro", lintas: [], desa: "Keru & Mekarsari", sdg: [2, 3, 6, 12],
+    { unggulan: true, kode: "GEMATER", nama: "Edukasi dan Aksi Kesehatan Ternak (1.0 dan 2.0)", klaster: "Agro", lintas: [], desa: "Keru & Mekarsari", sdg: [2, 3, 6, 12],
       teks: "Dua tahap: Know to Prevent (edukasi kesehatan ternak dan biosekuriti) lalu Act to Improve (vaksinasi, vitamin, mineral block, disinfektan alami).",
       kegiatan: ["Pemeriksaan dan penyuluhan bersama puskeswan", "Edukasi bloat, scabies, dan Newcastle Disease", "Vaksinasi ND dan vitamin", "Mineral block dari cangkang telur"],
       sasaran: "Peternak kambing, domba, sapi, dan ayam" },
-    { unggulan: true, kode: "SEJATI", nama: "Serabut dan Jerami Tani", klaster: "Agro", lintas: [], desa: "Keru", sdg: [2, 12, 13, 15],
+    { unggulan: true, kode: "SEJATI", nama: "Pemanfaatan Limbah Pertanian menjadi Ecopot, Mulsa, dan Jerami Amoniasi", klaster: "Agro", lintas: [], desa: "Keru", sdg: [2, 12, 13, 15],
       teks: "Limbah pertanian diolah menjadi EcoPot dari sabut kelapa, mulsa jerami, dan jerami amoniasi untuk pakan.",
       kegiatan: ["Demonstrasi EcoPot sabut kelapa", "Pembuatan mulsa jerami", "Pelatihan jerami amoniasi (Jermon)", "Manajemen penyimpanan"],
       sasaran: "Petani dan warga Keru" },
@@ -222,7 +222,7 @@ window.NN = {
       teks: "GIZTA Moms untuk ibu dan balita (MPASI pangan lokal, Dapur Siaga) dan GIZTA Kids untuk anak SD (Isi Piringku, susu dan telur).",
       kegiatan: ["Sosialisasi pencegahan stunting", "Demo MPASI pangan lokal", "E-booklet resep", "Misi Selamatkan Susu dan Telur"],
       sasaran: "Ibu hamil, ibu menyusui, balita, anak SD" },
-    { unggulan: true, kode: "KELAPA BERDAYA", nama: "Diversifikasi Olahan Kelapa", klaster: "Agro", lintas: ["Soshum"], desa: "Keru", sdg: [8, 9, 12],
+    { unggulan: true, kode: "KELAPA BERDAYA", nama: "Dari Kebun Kelapa menjadi Produk Pangan dan Perawatan Diri", klaster: "Agro", lintas: ["Soshum"], desa: "Keru", sdg: [8, 9, 12],
       teks: "Kelapa yang biasa dijual mentah diolah menjadi Coco Crunch (camilan) dan Coco Lipbalm (perawatan diri).",
       kegiatan: ["Demonstrasi Coco Crunch", "Demonstrasi Coco Lipbalm", "Kemasan, label, dan harga jual"],
       sasaran: "Pemuda desa, UMKM, dan pengolah kelapa" },
@@ -275,28 +275,33 @@ window.NN = {
     ],
     // alokasi per paket (rupiah) — urutan: Saintek, Soshum, Agro, Medika, Festival
     paket: [
-      { nama: "Bronze", nilai: 5000000, alokasi: [1800000, 700000, 1000000, 800000, 700000] },
-      { nama: "Silver", nilai: 10000000, alokasi: [3500000, 1400000, 2000000, 1700000, 1400000] },
-      { nama: "Gold", nilai: 25000000, alokasi: [8700000, 3600000, 5000000, 4100000, 3600000] },
-      { nama: "Platinum", nilai: 45000000, alokasi: [15700000, 6400000, 9000000, 7500000, 6400000] },
-      { nama: "Diamond", nilai: 66410000, alokasi: [24385000, 10000000, 14025000, 8000000, 10000000] }
+      { nama: "Bronze", nilai: 5000000, alokasi: [1500000, 1000000, 1000000, 500000, 1000000],
+        guna: ["Bahan survei, pendataan, dan cetak edukasi sampah, kualitas air, dan kebencanaan", "ATK, bahan belajar, modul literasi, bahan pendampingan UMKM", "Bibit, benih, dan bahan mineral block", "Bahan habis pakai pemeriksaan, P3K, media edukasi", "Perlengkapan dasar fun run, bazar, pertunjukan, booth"] },
+      { nama: "Silver", nilai: 10000000, alokasi: [3000000, 2000000, 2000000, 1000000, 2000000],
+        guna: ["Survei, cetak peta, tong dan media sosialisasi sampah, informasi wilayah", "Modul dan bahan pelatihan UMKM, ATK, kegiatan literasi dan kesetaraan", "Bahan produksi tani dan ternak, bibit, sarana budidaya, olah limbah", "Bahan skrining, edukasi obat, gizi, kespro, gigi, dan kosmetik aman", "Perlengkapan bazar, fun run, panggung budaya, publikasi"] },
+      { nama: "Gold", nilai: 25000000, alokasi: [7500000, 4500000, 4500000, 2500000, 6000000],
+        guna: ["Pemetaan, alat ukur kualitas air sumur dan intensitas cahaya, media kebencanaan, modul", "Modul dan media literasi, ATK pelatihan, pendampingan UMKM", "Sarana budidaya, obat dan vaksin ternak, olah limbah, pengendalian hama aman", "Alat dan bahan pemeriksaan, P3K, edukasi gigi, gizi, kosmetik aman", "Fun run, bazar, panggung dan tata suara, booth interaktif, dokumentasi"] },
+      { nama: "Platinum", nilai: 45000000, alokasi: [14000000, 8000000, 8000000, 4500000, 10500000],
+        guna: ["Pemetaan digital, basis data, pemeriksaan air, kajian lampu jalan, sampah, kebencanaan", "Sarana belajar, modul literasi dan kesetaraan, pelatihan wirausaha", "Sarana tani dan ternak lengkap, olah limbah, kebun gizi, olahan kelapa, kemasan", "Skrining dan edukasi kesehatan, P3K, obat, gigi, gizi, PHBS, kespro remaja", "Penyelenggaraan festival, panggung, booth, dokumentasi, publikasi"] },
+      { nama: "Diamond", nilai: 84000000, plus: true, alokasi: [26000000, 15000000, 15000000, 8000000, 20000000],
+        guna: ["Seluruh program Saintek: pemetaan digital, air, sampah, lampu tenaga surya, kebencanaan", "Fasilitas belajar, modul, pelatihan UMKM, literasi, kesetaraan, pendampingan", "Seluruh program Agro: sarana produksi, olah hasil dan limbah, penyuluhan", "Seluruh program Medika: pemeriksaan, P3K, gigi, gizi, PHBS, obat, kosmetik, kespro", "Dukungan utama festival: fun run, bazar, panggung, budaya, booth, publikasi"] }
     ],
     // kontraprestasi: nilai per paket [Bronze, Silver, Gold, Platinum, Diamond]; "" = tidak dapat
     benefit: [
       ["Follow & subscribe", ["✓", "✓", "✓", "✓", "✓"]],
-      ["Logo di poster", ["S", "S", "M", "L", "XL"]],
+      ["Logo di poster", ["S", "M", "M", "L", "XL"]],
       ["Logo di banner/backdrop", ["S", "S", "M", "L", "XL"]],
       ["Live report harian", ["S", "S", "M", "L", "XL"]],
       ["After report", ["S", "S", "M", "L", "XL"]],
       ["Ucapan oleh MC", ["", "✓", "✓", "✓", "✓"]],
-      ["Weekly report", ["", "S", "M", "L", "XL"]],
+      ["Weekly report", ["", "M", "M", "L", "XL"]],
       ["Logo di ID card", ["", "", "M", "L", "XL"]],
       ["Logo di vest", ["", "", "M", "L", "XL"]],
       ["Brand content", ["", "", "1x", "2x", "5x"]],
       ["After movie", ["", "", "", "Credit", "Featured"]],
       ["Booth sponsor", ["", "", "", "✓", "✓"]],
       ["Ide program khusus", ["", "", "", "", "✓"]],
-      ["Konten eksklusif", ["", "", "", "", "✓"]]
+      ["Konten eksklusif", ["", "", "", "", "1x"]]
     ],
     inkind: ["Bantuan transportasi", "Dukungan logistik", "Peralatan dan fasilitas pendukung program", "Kolaborasi CSR: ide, pendampingan, dan pelatihan warga"],
     langkah: [
@@ -323,15 +328,169 @@ window.NN = {
     { nama: "Farrel Ezra Hanan", prodi: "Proteksi Tanaman", fak: "Fakultas Pertanian", klaster: "Agro", divisi: "Kormasit", drive: "1zn5Yr-zelJhf6Q7LnuMdTjH-uYGZ19gt" },
     { nama: "Navika Putri Aprilia Najieb", prodi: "Geografi Lingkungan", fak: "Fakultas Geografi", klaster: "Saintek", divisi: "KormaSHE", drive: "13NAdKKJu1gRfAiPelho0PJ5uXrKYNCVI" },
     { nama: "Anela Lailani", prodi: "Teknik Pertanian", fak: "FTP", klaster: "Saintek", divisi: "PSDM", drive: "1tr_-cEn0M8Xn7UIZVazL5x0nK41XD3xH" },
-    { nama: "Akna Mumtaza", prodi: "Farmasi", fak: "Fakultas Farmasi", klaster: "Medika", divisi: "PSDM", drive: "" },
+    { nama: "Akna Mumtaza", prodi: "Farmasi", fak: "Fakultas Farmasi", klaster: "Medika", divisi: "PSDM", drive: "135Z3b8JJ6XgQyD-CdYcI31p400x27lcI" },
     { nama: "Stefy Mesyananda Adritia", prodi: "Biologi", fak: "Fakultas Biologi", klaster: "Saintek", divisi: "Humpub", drive: "1Sogd5jvXBue9qsfoZ2D2U8fhii21C1hL" },
     { nama: "Dinda Ashilah Putri Kusnan", prodi: "Kedokteran", fak: "FKKMK", klaster: "Medika", divisi: "Humpub", drive: "1Yi17-ekrewXKrx40dcf4YBXLFDi3bfT0" },
     { nama: "Bayu Rahmat Kurnia", prodi: "Teknologi Informasi", fak: "Fakultas Teknik", klaster: "Saintek", divisi: "DDD", drive: "13nvkge91dR9W_MnTBvIcAblnLW3b-99h" },
     { nama: "Rayhan Ahmad Darmawan", prodi: "Teknik Fisika", fak: "Fakultas Teknik", klaster: "Saintek", divisi: "DDD", drive: "18nU0Aqm1DepTfYq8ZLYGjAfklx-kfCMl" },
     { nama: "Rafi Pradipa", prodi: "Kartografi dan Penginderaan Jauh", fak: "Fakultas Geografi", klaster: "Saintek", divisi: "Perlogtrans", drive: "12FRGU2WKY2zlQwfp8-590vL3PFovOweP" },
-    { nama: "Shallom Gracia Natali Anantya", prodi: "Psikologi", fak: "Fakultas Psikologi", klaster: "Soshum", divisi: "Sponsorship", drive: "" }
+    { nama: "Shallom Gracia Natali Anantya", prodi: "Psikologi", fak: "Fakultas Psikologi", klaster: "Soshum", divisi: "Sponsorship", drive: "1xhWoEK3NDs4OHJpZmMJOPushmfkc7bFX" }
   ],
   targetAnggota: 20 // ubah kalau anggota bertambah; kotak "menyusul" muncul otomatis
 };
 
 window.NN.tim.forEach(m => { m.foto = m.foto || drive(m.drive); });
+
+/* DETAIL PROGRAM: target, indikator, dan cara monitoring (dari proposal, Bab IV). Kunci = kode program. */
+window.NN.detail = {
+ "TUNTAS Sampah": {
+  "target": "Rumah tangga terbiasa memilah sampah, tersedia jadwal angkut dan kesepakatan iuran yang dijalankan bersama pemerintah desa.",
+  "indikator": "Jumlah rumah tangga yang memilah sampah dan tersusunnya jadwal angkut serta skema iuran.",
+  "monitoring": "Pendataan rumah tangga peserta, observasi titik sampah sebelum dan sesudah, serta catatan iuran dan pengangkutan."
+ },
+ "PELITA Desa": {
+  "target": "Tersedia kajian ruas jalan gelap dan percontohan lampu jalan tenaga surya di titik prioritas yang dirawat warga.",
+  "indikator": "Jumlah titik prioritas yang terpetakan dan lampu percontohan yang terpasang dan berfungsi.",
+  "monitoring": "Pengukuran intensitas cahaya sebelum dan sesudah, dokumentasi pemasangan, dan pengecekan fungsi lampu berkala."
+ },
+ "JENDELA Narmada": {
+  "target": "Tersedia etalase digital potensi, produk, dan hasil program yang dikelola desa dan dapat diteruskan oleh tim berikutnya.",
+  "indikator": "Platform aktif, jumlah konten desa dan produk yang termuat, serta adanya pengelola dari desa.",
+  "monitoring": "Pengecekan konten dan pembaruan platform, serta serah terima akses kepada pemerintah desa."
+ },
+ "WASPADA Desa": {
+  "target": "Warga mengenali bahaya di sekitar dan memiliki panduan darurat serta peta jalur evakuasi sederhana.",
+  "indikator": "Tersusunnya peta risiko dan panduan darurat, serta jumlah warga yang mengikuti sosialisasi atau simulasi.",
+  "monitoring": "Pre-test dan post-test, daftar hadir, dan dokumentasi simulasi."
+ },
+ "PUGAR Desa": {
+  "target": "Fasilitas publik prioritas kembali layak dan aman dipakai, dengan rencana perawatan bersama warga.",
+  "indikator": "Jumlah fasilitas yang dipulihkan dan keterlibatan warga dalam pengerjaan.",
+  "monitoring": "Dokumentasi sebelum dan sesudah, daftar hadir kerja bakti, dan berita acara serah terima."
+ },
+ "LENTERA PMI": {
+  "indikator": "Tersedianya data dasar keluarga pekerja migran Indonesia yang terpetakan berdasarkan wilayah, kondisi keluarga, serta kebutuhan pendampingan.",
+  "monitoring": "Pengecekan formulir pendataan, validasi informasi bersama perangkat desa atau kader setempat, dan dokumentasi hasil pemetaan.",
+  "target": "Tersedianya basis data keluarga pekerja migran Indonesia yang memuat informasi dasar kondisi keluarga, persebaran wilayah, dan kebutuhan pendampingan sebagai bahan pertimbangan pemerintah desa dalam menyusun program pemberdayaan."
+ },
+ "SIRAM": {
+  "indikator": "Tersedianya informasi dasar mengenai kondisi dan akses sumber air masyarakat serta rekomendasi pengelolaan air berdasarkan hasil identifikasi lapangan.",
+  "monitoring": "Pemeriksaan formulir survei, observasi titik sumber air, dokumentasi kondisi lapangan, dan validasi hasil pemetaan bersama masyarakat.",
+  "target": "Tersedianya pemetaan kondisi dan akses sumber air masyarakat serta dokumen rekomendasi pengelolaan sumber daya air sebagai bahan pertimbangan pemerintah desa dan masyarakat."
+ },
+ "SIMPUL Desa": {
+  "indikator": "Tersusunnya basis data potensi produksi, kebutuhan pasokan, dan hubungan usaha lintas Desa Keru–Mekarsari sebagai dasar pengembangan kerja sama ekonomi.",
+  "monitoring": "Pengecekan data pelaku usaha dan komoditas, validasi informasi pasokan dan permintaan, serta konfirmasi kesediaan pelaku usaha untuk menjalin kerja sama.",
+  "target": "Terbangunnya basis data potensi produksi dan kebutuhan pasokan usaha lintas Desa Keru–Mekarsari sebagai dasar pengembangan jejaring perdagangan dan kolaborasi ekonomi antardesa."
+ },
+ "GEMPITA UMKM": {
+  "indikator": "Terpetakannya UMKM lokal serta meningkatnya kapasitas pelaku usaha dalam pengelolaan keuangan, pengembangan produk, pemasaran, dan digitalisasi usaha.",
+  "monitoring": "Formulir pendataan UMKM, absensi workshop, evaluasi pemahaman peserta, observasi praktik pengelolaan usaha, serta pengecekan pemanfaatan media digital.",
+  "target": "Meningkatnya kapasitas pelaku UMKM dalam pengelolaan usaha, pencatatan keuangan, pengembangan produk, pemasaran, dan pemanfaatan teknologi digital untuk memperluas akses pasar."
+ },
+ "SULUH": {
+  "indikator": "Meningkatnya pengetahuan dan pemahaman peserta mengenai materi edukasi yang diberikan serta kemampuan menerapkannya dalam kehidupan sehari-hari.",
+  "monitoring": "Absensi peserta, perbandingan hasil pre-test dan post-test, observasi partisipasi, serta evaluasi melalui diskusi dan praktik sederhana.",
+  "target": "Meningkatnya pengetahuan dan keterampilan masyarakat melalui kegiatan edukasi tematik serta tersedianya media pembelajaran yang dapat digunakan kembali oleh masyarakat."
+ },
+ "SEKAR": {
+  "indikator": "Tersedianya ruang atau media belajar yang dapat dimanfaatkan masyarakat serta meningkatnya partisipasi dan kemampuan peserta dalam kegiatan pembelajaran.",
+  "monitoring": "Rekapitulasi kehadiran, dokumentasi kegiatan belajar, evaluasi hasil pembelajaran, dan konfirmasi pemanfaatan ruang belajar oleh masyarakat.",
+  "target": "Terbangunnya akses ruang belajar yang inklusif dan berkelanjutan serta meningkatnya partisipasi masyarakat dalam kegiatan edukasi dan pengembangan literasi."
+ },
+ "PENDAR": {
+  "indikator": "Meningkatnya pengetahuan dan keterampilan perempuan dalam pengembangan kapasitas diri, pengelolaan keluarga, serta pemberdayaan ekonomi dan sosial.",
+  "monitoring": "Absensi kegiatan, pre-test dan post-test, observasi praktik keterampilan, dokumentasi hasil kegiatan, serta wawancara dengan peserta dan pengurus kelompok perempuan.",
+  "target": "Meningkatnya kapasitas perempuan dalam pengembangan keterampilan, penguatan ketahanan keluarga, dan partisipasi dalam kegiatan sosial maupun ekonomi masyarakat."
+ },
+ "LENTERA": {
+  "indikator": "Teridentifikasinya kebutuhan pendidikan kesetaraan masyarakat serta meningkatnya akses informasi dan pemahaman mengenai jalur pendidikan nonformal.",
+  "monitoring": "Formulir identifikasi calon peserta, dokumentasi sosialisasi, rekapitulasi peserta yang berminat, dan konfirmasi tindak lanjut dengan PKBM atau lembaga pendidikan terkait.",
+  "target": "Teridentifikasinya masyarakat yang membutuhkan akses pendidikan kesetaraan serta tersedianya informasi dan fasilitasi untuk menghubungkan calon peserta dengan lembaga pendidikan nonformal."
+ },
+ "TANGKAS": {
+  "indikator": "Meningkatnya kesiapan generasi muda dalam memasuki dunia kerja melalui pengembangan keterampilan, penyusunan CV, pemahaman proses rekrutmen, dan simulasi wawancara.",
+  "monitoring": "Pre-test dan post-test, pemeriksaan hasil penyusunan CV, observasi simulasi wawancara, serta pendataan peserta yang mengakses informasi lowongan kerja.",
+  "target": "Meningkatnya kesiapan generasi muda dalam memasuki dunia kerja melalui penguasaan keterampilan dasar, penyusunan CV, simulasi wawancara, dan akses informasi rekrutmen."
+ },
+ "GEMATER": {
+  "indikator": "Peternak memahami prinsip dasar kesehatan ternak, pencegahan penyakit, sanitasi kandang, dan penanganan awal gangguan kesehatan hewan. Terbentuknya produk percontohan briket berbahan sabut kelapa dan media budidaya maggot BSF yang dapat dimanfaatkan untuk pengolahan limbah dan kegiatan produktif masyarakat.",
+  "monitoring": "Absensi, perbandingan pre-test dan post-test, checklist observasi kondisi kandang, serta evaluasi praktik penanganan kesehatan ternak.",
+  "target": "Meningkatnya pengetahuan dan keterampilan peternak dalam menjaga kesehatan ternak, menerapkan sanitasi kandang, dan melakukan penanganan awal terhadap gangguan kesehatan hewan. Tersedianya produk percontohan briket berbahan sabut kelapa dan media budidaya maggot BSF sebagai alternatif pemanfaatan limbah dan pengembangan kegiatan produktif masyarakat."
+ },
+ "SEJATI": {
+  "indikator": "Terlaksananya kegiatan edukasi dan praktik pemanfaatan serabut serta jerami menjadi produk yang memiliki nilai guna dan berpotensi mengurangi limbah pertanian.",
+  "monitoring": "Pendataan peserta kegiatan, observasi proses pengolahan serabut dan jerami, identifikasi hasil produk yang dihasilkan, serta dokumentasi praktik dan hasil kegiatan.",
+  "target": "Dihasilkan produk olahan berbahan serabut dan jerami yang memiliki nilai tambah sebagai langkah reduksi dan pemanfaatan limbah pertanian."
+ },
+ "KompoSmart": {
+  "indikator": "Terpasangnya unit pengolahan limbah organik dan dihasilkannya pupuk organik padat maupun cair yang dapat dimanfaatkan oleh masyarakat.",
+  "monitoring": "Pengecekan kondisi unit, pencatatan bahan baku dan hasil pengolahan, observasi proses pengomposan, serta uji praktik pengoperasian oleh peserta.",
+  "target": "Tersedianya unit pengolahan limbah organik berbasis stacked bucket composter yang mampu menghasilkan pupuk organik padat dan cair serta dapat dioperasikan secara mandiri oleh masyarakat."
+ },
+ "TANI CILIK": {
+  "indikator": "Meningkatnya pengetahuan dan kepedulian anak terhadap pertanian, peternakan, dan lingkungan melalui kegiatan pembelajaran berbasis praktik.",
+  "monitoring": "Absensi siswa, perbandingan pre-test dan post-test, observasi keaktifan dalam praktik, dokumentasi kegiatan, serta evaluasi bersama guru pendamping.",
+  "target": "Meningkatnya pengetahuan, kreativitas, dan kepedulian anak terhadap pertanian, peternakan, dan lingkungan melalui kegiatan pembelajaran yang interaktif dan berbasis praktik."
+ },
+ "VERTI GREEN HEROES": {
+  "indikator": "Terlaksananya edukasi dan praktik budidaya sayuran dengan teknik vertikultur sebagai alternatif pemanfaatan lahan terbatas sekaligus upaya meningkatkan kesadaran konsumsi sayuran bergizi.",
+  "monitoring": "Pendataan jumlah peserta, observasi pelaksanaan edukasi dan praktik vertikultur, pengecekan ketersediaan instalasi serta media tanam, dan pemantauan pertumbuhan tanaman.",
+  "target": "Tersedianya media percontohan vertikultur dan meningkatnya pengetahuan serta keterampilan peserta dalam membudidayakan sayuran dengan memanfaatkan lahan terbatas."
+ },
+ "TANAM CERDAS": {
+  "indikator": "Meningkatnya pengetahuan dan keterampilan petani dalam menerapkan teknik budidaya tanaman, pengelolaan lahan, serta pengendalian hama dan penyakit tanaman.",
+  "monitoring": "Absensi, pre-test dan post-test, observasi praktik di lahan, serta wawancara tindak lanjut dengan petani mengenai penerapan materi.",
+  "target": "Meningkatnya pengetahuan dan keterampilan petani dalam menerapkan teknik budidaya, pengendalian hama terpadu, serta pencegahan penyakit tanaman guna mendukung produktivitas pertanian."
+ },
+ "Pekarangan Pangan Bergizi": {
+  "indikator": "Terlaksananya kegiatan pemanfaatan pekarangan sebagai lahan budidaya tanaman pangan untuk mendukung ketersediaan pangan bergizi dan berkelanjutan di tingkat rumah tangga.",
+  "monitoring": "Observasi ketersediaan dan kondisi lahan percontohan, pendataan peserta, dokumentasi kegiatan penanaman, serta pemantauan pertumbuhan dan pemeliharaan tanaman.",
+  "target": "Terbentuknya lahan percontohan pekarangan pangan bergizi dan meningkatnya keterampilan masyarakat dalam melakukan penanaman serta pemeliharaan tanaman pangan secara mandiri."
+ },
+ "Rumput Gama Umami": {
+  "indikator": "Tersedianya tanaman percontohan Rumput Gama Umami dan meningkatnya keterampilan petani serta peternak dalam pembibitan, penanaman, dan pemanfaatannya sebagai hijauan pakan.",
+  "monitoring": "Pendataan penerima bibit, observasi pertumbuhan tanaman, dokumentasi proses penanaman, serta evaluasi praktik budidaya oleh peserta.",
+  "target": "Tersedianya tanaman percontohan Rumput Gama Umami serta meningkatnya pemahaman dan keterampilan petani dan peternak dalam membudidayakan hijauan pakan unggul."
+ },
+ "GIZTARA": {
+  "indikator": "Meningkatnya pemahaman ibu dan anak mengenai gizi seimbang, pemanfaatan pangan lokal bergizi, serta pencegahan permasalahan gizi melalui edukasi dan praktik pengolahan pangan.",
+  "monitoring": "Absensi, pre-test dan post-test, observasi praktik pengolahan pangan, dokumentasi kegiatan, serta evaluasi bersama kader posyandu.",
+  "target": "Meningkatnya pemahaman ibu dan anak mengenai gizi seimbang, pencegahan stunting, dan pemanfaatan pangan lokal serta tersedianya media edukasi dan praktik pengolahan pangan bergizi."
+ },
+ "KELAPA BERDAYA": {
+  "indikator": "Terlaksananya kegiatan edukasi dan praktik diversifikasi olahan kelapa menjadi produk pangan dan perawatan diri untuk meningkatkan keterampilan masyarakat serta nilai tambah komoditas lokal.",
+  "monitoring": "Pendataan peserta pelatihan, observasi proses pengolahan kelapa, rekapitulasi jenis dan jumlah produk yang dihasilkan, serta dokumentasi praktik dan hasil kegiatan.",
+  "target": "Dihasilkannya produk pangan dan perawatan diri berbahan dasar kelapa serta meningkatnya keterampilan masyarakat dalam mengembangkan potensi kelapa menjadi produk bernilai tambah."
+ },
+ "CEKAT + SIGAP": {
+  "indikator": "Terlaksananya pemeriksaan kesehatan masyarakat, terdokumentasinya hasil skrining, serta meningkatnya kemampuan peserta dalam memahami dan mempraktikkan pertolongan pertama pada kondisi darurat.",
+  "monitoring": "Rekap hasil skrining, absensi, evaluasi pemahaman peserta, observasi simulasi pertolongan pertama, dan pendataan tindak lanjut rujukan apabila diperlukan.",
+  "target": "Meningkatnya kesadaran masyarakat terhadap pemeriksaan kesehatan berkala serta keterampilan dasar kader dan masyarakat dalam melakukan pertolongan pertama pada kondisi darurat."
+ },
+ "CERMAT": {
+  "indikator": "Meningkatnya pemahaman masyarakat mengenai penggunaan obat secara rasional, keamanan obat, serta prinsip DAGUSIBU.",
+  "monitoring": "Perbandingan hasil pre-test dan post-test, observasi simulasi DAGUSIBU, dan evaluasi kemampuan peserta dalam mengenali informasi pada kemasan obat.",
+  "target": "Meningkatnya literasi kesehatan masyarakat mengenai penggunaan obat secara rasional, pengenalan informasi obat, dan penerapan prinsip DAGUSIBU dalam kehidupan sehari-hari."
+ },
+ "GIGI CERIA": {
+  "indikator": "Meningkatnya pengetahuan dan keterampilan anak dalam menjaga kesehatan gigi dan mulut serta memahami pentingnya pemeriksaan gigi secara berkala.",
+  "monitoring": "Rekap hasil pemeriksaan gigi, pre-test dan post-test, observasi praktik menyikat gigi, serta evaluasi bersama guru dan tenaga kesehatan.",
+  "target": "Meningkatnya pengetahuan dan keterampilan anak dalam menjaga kesehatan gigi dan mulut melalui edukasi, skrining, serta pembiasaan menyikat gigi dengan cara yang benar."
+ },
+ "AKSI HIDUP SEHAT": {
+  "indikator": "Meningkatnya kesadaran masyarakat mengenai penerapan pola hidup sehat, aktivitas fisik, kebersihan diri, dan pemenuhan kebutuhan gizi seimbang.",
+  "monitoring": "Absensi, evaluasi pemahaman melalui diskusi dan tanya jawab, observasi praktik, serta dokumentasi kegiatan dan umpan balik peserta.",
+  "target": "Meningkatnya kesadaran dan partisipasi masyarakat dalam menerapkan pola hidup sehat melalui aktivitas fisik, pemenuhan gizi seimbang, dan pemanfaatan pangan lokal."
+ },
+ "SKINCARE DETECTIVE": {
+  "indikator": "Meningkatnya literasi masyarakat, khususnya remaja, mengenai keamanan kosmetik, pengenalan kandungan produk, dan pemeriksaan legalitas produk melalui BPOM.",
+  "monitoring": "Perbandingan pre-test dan post-test, observasi praktik pengecekan legalitas produk, serta evaluasi kemampuan peserta dalam mengidentifikasi informasi kosmetik.",
+  "target": "Meningkatnya literasi remaja mengenai keamanan kosmetik, pengenalan kandungan produk, dan kemampuan memeriksa legalitas kosmetik melalui layanan BPOM."
+ },
+ "REMAJA SEHAT": {
+  "indikator": "Meningkatnya pengetahuan dan kesadaran remaja mengenai kesehatan diri, kesehatan reproduksi, pola hidup sehat, serta kemampuan mengambil keputusan yang bertanggung jawab.",
+  "monitoring": "Absensi peserta, pre-test dan post-test, observasi partisipasi diskusi, evaluasi pemahaman melalui kuis, serta umpan balik peserta.",
+  "target": "Meningkatnya pengetahuan dan kesadaran remaja mengenai kesehatan diri, kesehatan reproduksi, dan pola hidup sehat serta terbentuknya lingkungan edukasi remaja yang suportif."
+ }
+};

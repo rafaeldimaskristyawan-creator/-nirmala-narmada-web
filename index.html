@@ -99,6 +99,16 @@
       </div>
     </section>
 
+    <!-- GALERI SUASANA -->
+    <section class="strip" aria-label="Suasana Lombok Barat">
+      <div class="strip-in">
+        <figure class="ph-c"><img src="assets/img/fig/air-terjun.webp" alt="Air terjun di tengah hutan Lombok" loading="lazy"><figcaption>Sumber air dan hutan di kaki Rinjani</figcaption></figure>
+        <figure class="ph-c tall"><img src="assets/img/fig/sendang.webp" alt="Air terjun bertingkat di Lombok" loading="lazy"><figcaption>Lombok yang hijau</figcaption></figure>
+        <figure class="ph-c"><img src="assets/img/fig/festival.webp" alt="Warga bermain air di sungai berhutan" loading="lazy"><figcaption>Ruang berkumpul warga</figcaption></figure>
+      </div>
+      <p class="credit">Foto: aset desain proposal sponsorship tim (Figma Nirmala Narmada).</p>
+    </section>
+
     <!-- RANTAI NILAI: perjalanan bergulir -->
     <section class="journey" id="rantai">
       <div class="journey-pin">
@@ -136,6 +146,8 @@
             <div class="map-box">
               <div id="map" class="map" role="region" aria-label="Peta lokasi desa"></div>
               <div class="map-chip" id="mapChip">Koridor Mataram–Narmada</div>
+              <div class="map-layer" id="mapLayer" role="group" aria-label="Jenis peta"><button data-l="peta" aria-pressed="true">Peta</button><button data-l="satelit" aria-pressed="false">Satelit</button></div>
+              <div class="map-src" id="mapSrc">Peta dasar: OpenStreetMap</div>
               <div class="map-zoom"><button id="zIn" aria-label="Perbesar peta">+</button><button id="zOut" aria-label="Perkecil peta">−</button></div>
             </div>
             <p class="note">Titik desa bersifat indikatif, bukan batas wilayah resmi.</p>
@@ -219,15 +231,15 @@
           <div class="tier-tabs" id="tierTabs" role="tablist" aria-label="Pilih paket kemitraan"></div>
           <div class="tier-body">
             <div class="tier-money">
-              <small>Nilai paket</small>
-              <b id="tierVal">Rp0</b>
+              <div class="tier-top"><img id="tierEmb" src="assets/img/fig/tier-gold.png" alt="" width="72" height="72"><div><small>Nilai paket</small>
+              <b><span id="tierVal">Rp0</span><span id="tierPlus" hidden>+</span></b></div></div>
               <div class="alloc-bar" id="allocBar" aria-hidden="true"></div>
               <ul class="alloc" id="alloc"></ul>
             </div>
             <div class="tier-perks">
               <small>Yang mitra dapatkan</small>
               <ul class="perks" id="perks"></ul>
-              <p class="mini">S, M, L, XL menunjukkan ukuran logo atau porsi tampil.</p>
+              <p class="mini">S, M, L, XL menunjukkan ukuran logo atau porsi tampil. Rincian dana per klaster ada di kolom kiri.</p>
             </div>
           </div>
         </div>
@@ -277,9 +289,25 @@
     </div>
     <div class="wrap foot-bot">
       <span>© 2027 Nirmala Narmada · KKN-PPM Universitas Gadjah Mada</span>
+      <span class="credits">Foto dan ilustrasi: desain proposal tim (Figma). Ikon SDGs: Perserikatan Bangsa-Bangsa. Peta: © kontributor OpenStreetMap, citra Esri.</span>
       <a href="#beranda">Kembali ke atas ↑</a>
     </div>
   </footer>
+
+  <div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdTitle" hidden>
+    <header class="pd-bar">
+      <button class="pd-back" id="pdBack"><span aria-hidden="true">←</span> <span class="hide-s">Kembali ke Program Kerja</span><span class="show-s">Kembali</span></button>
+      <nav class="pd-crumb" id="pdCrumb" aria-label="Lokasi halaman"></nav>
+      <div class="pd-nav">
+        <button class="pd-prev" id="pdPrev" aria-label="Program sebelumnya">←</button>
+        <button class="pd-next" id="pdNext"><small>Program berikutnya</small><b id="pdNextName"></b><span aria-hidden="true">→</span></button>
+        <button class="pd-x" id="pdX" aria-label="Tutup">✕</button>
+      </div>
+    </header>
+    <div class="pd-scroll" id="pdScroll"><div id="pdBody"></div></div>
+  </div>
+
+  <div class="lightbox" id="lb" hidden><button class="x" id="lbX" aria-label="Tutup">✕</button><img id="lbImg" alt=""></div>
 
   <div class="scrim" id="scrim" hidden></div>
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
@@ -291,5 +319,6 @@
   <script src="js/data.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/program.js"></script>
 </body>
 </html>
