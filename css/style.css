@@ -1060,3 +1060,50 @@ body.lock .totop{display:none}
 .foot-contact li{font-size:14.5px}
 @media(max-width:1000px){.foot .foot-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.foot .foot-grid{grid-template-columns:1fr}.foot-contact li span{overflow-wrap:break-word}}
+
+/* ===== v10: ilustrasi bergerak di alur, foto putih ===== */
+.mem .ph img{object-position:center 22%}
+.ph-art{height:110px;margin:-6px -6px 10px;border-radius:16px;background:linear-gradient(160deg,#fff6e2,#ffe7cc);overflow:hidden}
+.phase.is-fest .ph-art{background:linear-gradient(160deg,#1d3358,#0d1d38)}
+.ph-art svg{width:100%;height:100%}
+.ph-art svg *{stroke-linecap:round;stroke-linejoin:round}
+.a0 .sun{fill:#F2C14E;animation:pulse 3s ease-in-out infinite;transform-origin:128px 26px}
+.a0 .book-l,.a0 .book-r{fill:#3F8C83}.a0 .page{fill:#fff;stroke:#3F8C83;stroke-width:2;transform-origin:80px 60px;animation:flip 3.2s ease-in-out infinite}
+.a0 .idea circle{fill:#F2C14E;animation:blink 1.6s ease-in-out infinite}.a0 .idea path{stroke:#B86226;stroke-width:3}
+.a0 .spark path{stroke:#E89C66;stroke-width:3;animation:blink 1.6s .3s infinite}
+@keyframes flip{0%,15%{transform:scaleX(1)}50%{transform:scaleX(-1)}85%,100%{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:.25}}
+.a1 .soil{fill:#8b5a2b}.a1 .stem{stroke:#1F7A5A;stroke-width:4;fill:none}.a1 .leaf{fill:#4caf6a}
+.a1 .sprout{transform-origin:80px 86px;animation:grow2 3.5s ease-in-out infinite}
+@keyframes grow2{0%{transform:scale(.35)}45%,100%{transform:scale(1)}}
+.a1 .can path{fill:#4a90d9;stroke:#2f6fb5;stroke-width:3}.a1 .can{transform-origin:130px 50px;animation:tilt 3.5s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(-14deg)}}
+.a1 .drop{fill:#4a90d9;animation:drop2 1.2s linear infinite}.a1 .d2{animation-delay:.4s}.a1 .d3{animation-delay:.8s}
+@keyframes drop2{from{transform:translate(0,0);opacity:1}to{transform:translate(-8px,28px);opacity:0}}
+.a1 .hand circle{fill:#E8B48A;animation:hbFloat 2s ease-in-out infinite}.a1 .hand circle+circle{animation-delay:.3s}
+.a2 .mega path,.a2 .mega rect{fill:#B86226}.a2 .mega{transform-origin:40px 56px;animation:shout 1.4s ease-in-out infinite}
+@keyframes shout{50%{transform:rotate(-4deg) scale(1.04)}}
+.a2 .wave{fill:none;stroke:#E89C66;stroke-width:4;animation:wv 1.4s ease-out infinite}.a2 .w2{animation-delay:.2s}.a2 .w3{animation-delay:.4s}
+@keyframes wv{0%{opacity:0;transform:translateX(-6px)}40%{opacity:1}100%{opacity:0;transform:translateX(6px)}}
+.a2 .heart path{fill:#C8203F;transform-origin:136px 24px;animation:pulse 1.4s infinite}
+.a3 .fw path{stroke:#FFEFAE;stroke-width:3}.a3 .fw circle{fill:#E89C66}
+.a3 .fw{animation:boom 2s ease-out infinite}.a3 .f1{transform-origin:44px 36px}.a3 .f2{transform-origin:116px 28px;animation-delay:1s}
+.a3 .fw.f2 path{stroke:#7fd3c5}
+@keyframes boom{0%{transform:scale(.1);opacity:0}30%{opacity:1}100%{transform:scale(1.3);opacity:0}}
+.a3 .flag{fill:none;stroke:#D9B46A;stroke-width:2}.a3 .bunt path{fill:none;stroke:#C8203F;stroke-width:3;animation:wob 2s ease-in-out infinite;transform-origin:center}
+
+/* tombol musik */
+.snd{position:fixed;left:20px;bottom:20px;z-index:130;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 16px 10px 10px;font-weight:800;font-size:14px;box-shadow:0 12px 30px rgba(18,35,63,.3);cursor:pointer}
+.snd .disc{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--jingga),var(--emas),var(--teal),var(--jingga));display:grid;place-items:center}
+.snd .disc::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.snd.on .disc{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.snd .eq{display:none;gap:2px;align-items:flex-end;height:14px}
+.snd.on .eq{display:flex}.snd.on .lbl{display:none}
+.snd .eq i{width:3px;background:var(--kuning);border-radius:2px;animation:eq .8s ease-in-out infinite}
+.snd .eq i:nth-child(2){animation-delay:.2s}.snd .eq i:nth-child(3){animation-delay:.4s}.snd .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.snd .mute{margin-left:4px;opacity:.7;font-size:12px}
+.tk{bottom:84px}
+@media(max-width:700px){.snd{left:12px;bottom:14px;padding:6px 12px 6px 6px;font-size:12.5px}.snd .disc{width:28px;height:28px}.tk{bottom:66px}}
+.snd:not(.on){animation:pulseGlow 2.4s ease-in-out infinite}

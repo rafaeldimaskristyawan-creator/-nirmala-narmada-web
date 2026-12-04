@@ -162,9 +162,16 @@
   const week = Math.floor((now - start) / (7 * 864e5)) + 1; // 1..7 saat KKN berjalan
   const phaseOfWeek = w => w <= 2 ? 0 : w <= 4 ? 1 : w <= 6 ? 2 : 3;
   const nowPhase = week >= 1 && week <= 7 ? phaseOfWeek(week) : -1;
+  const phaseArt = [
+    `<svg viewBox="0 0 160 110"><circle class="sun" cx="128" cy="26" r="13"/><path class="book-l" d="M80 86 C62 76 40 76 24 82 V40 C40 34 62 34 80 44 Z"/><path class="book-r" d="M80 86 C98 76 120 76 136 82 V40 C120 34 98 34 80 44 Z"/><path class="page" d="M80 44 C96 36 114 36 128 40 V78 C114 74 96 74 80 82 Z"/><g class="idea"><circle cx="80" cy="18" r="9"/><path d="M76 30h8"/></g><g class="spark"><path d="M60 14l3 6M100 14l-3 6M80 2v6"/></g></svg>`,
+    `<svg viewBox="0 0 160 110"><rect class="soil" x="10" y="86" width="140" height="14" rx="7"/><g class="sprout"><path class="stem" d="M80 86 V50"/><path class="leaf l" d="M80 62 C66 58 60 48 62 40 C74 42 80 52 80 62Z"/><path class="leaf r" d="M80 56 C94 52 100 42 98 34 C86 36 80 46 80 56Z"/></g><g class="can"><path d="M118 40h22v22h-22z"/><path d="M118 46 L100 38"/><circle class="drop d1" cx="98" cy="46" r="2.5"/><circle class="drop d2" cx="94" cy="52" r="2.5"/><circle class="drop d3" cx="90" cy="58" r="2.5"/></g><g class="hand"><circle cx="34" cy="70" r="9"/><circle cx="50" cy="70" r="9"/></g></svg>`,
+    `<svg viewBox="0 0 160 110"><g class="mega"><path d="M36 48 L84 30 V82 L36 64 Z"/><rect x="22" y="48" width="16" height="16" rx="3"/><path d="M44 64 l6 20h10l-4-17"/></g><path class="wave w1" d="M96 42 q10 14 0 28"/><path class="wave w2" d="M108 34 q16 22 0 44"/><path class="wave w3" d="M120 26 q22 30 0 60"/><g class="heart"><path d="M136 20c-3-5-11-3-10 3 1 4 10 9 10 9s9-5 10-9c1-6-7-8-10-3z"/></g></svg>`,
+    `<svg viewBox="0 0 160 110"><g class="fw f1"><circle cx="44" cy="36" r="3"/><path d="M44 18v8M44 46v8M26 36h8M54 36h8M31 23l6 6M51 43l6 6M31 49l6-6M51 29l6-6"/></g><g class="fw f2"><circle cx="116" cy="28" r="3"/><path d="M116 12v7M116 37v7M100 28h7M125 28h7M105 17l5 5M122 34l5 5M105 39l5-5M122 22l5-5"/></g><path class="flag" d="M20 92 Q50 74 80 92 T140 92"/><g class="bunt"><path d="M30 86l6 12 6-14M58 82l6 12 6-13M90 88l6 12 6-14M118 82l6 12 6-13"/></g></svg>`
+  ];
   $("#phases").innerHTML = D.tahap.map((t, i) => `
     <li class="phase rv ${i === 3 ? "is-fest" : ""} ${i === nowPhase ? "now" : ""}">
       ${i === nowPhase ? '<span class="tag">Sedang berjalan</span>' : ""}
+      <div class="ph-art a${i}" aria-hidden="true">${phaseArt[i]}</div>
       <span class="w">${esc(t.minggu)}</span><h3>${esc(t.nama)}</h3><p class="d">${esc(t.tgl)}</p><p>${esc(t.teks)}</p>
     </li>`).join("");
   $("#weeks").innerHTML = Array.from({ length: 7 }, (_, i) => `<span data-w="M${i + 1}" class="${week > i + 1 || week > 7 ? "done" : ""}"></span>`).join("");

@@ -69,3 +69,8 @@ lalu buka http://localhost:3000.
 ## Catatan v9
 - DPL: ringkasan pengabdian di Lombok (hanya garis besar, tanpa anggaran/rincian) di `dpl.pengabdian` pada `js/data.js`.
 - Interaksi tambahan di `js/fun.js`: gelembung angka di beranda, pop-up "Tahukah kamu?" (isi di array `facts`), konfeti saat lambang diklik dan paket dipilih, stiker per bagian, riak tombol, kilau kursor.
+
+## Catatan v10
+- Foto anggota latar putih ada di `assets/img/tim/` (dipakai lewat kolom `foto` di `js/data.js`). Akna dan Dinda masih memakai foto Drive.
+- Kartu Alur 7 minggu punya ilustrasi bergerak (SVG + CSS) di `phaseArt` pada `js/main.js`.
+- Musik gamelan & bunyi klik: `js/sound.js`. Musik dibuat langsung di browser, tanpa file lagu. Tombol bulat di kiri bawah: putar/hentikan musik, ikon lonceng untuk mematikan bunyi klik.
