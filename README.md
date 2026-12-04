@@ -60,3 +60,8 @@ lalu buka http://localhost:3000.
 - Semua 30 program punya prototipe interaktif di halaman programnya (`js/program.js`, objek `DEMOS`).
 - Animasi tambahan ada di `js/motion.js` (muncul saat digulir, angka berjalan, ornamen melayang, kartu miring, pita SDGs).
 - Proposal dikompres jadi 12 MB dan disimpan di `assets/proposal-nirmala-narmada-2027.pdf`, jadi tombol unduh langsung mengunduh. Ganti file itu kalau proposal diperbarui (nama file sama).
+
+## Catatan v7
+- Situs hanya menampilkan 2 program per klaster (8 program). Daftar lengkap 30 program TIDAK ada di situs; arsipnya disimpan terpisah (di luar folder situs).
+- Indikator dan cara monitoring tidak ditampilkan lagi. Gambar halaman proposal per klaster dihapus dari situs.
+- Ganti program yang tampil: tambah atau hapus entri di `program` pada `js/data.js`, lalu sesuaikan `DEMOS` di `js/program.js`.

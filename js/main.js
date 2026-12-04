@@ -173,10 +173,10 @@
   const K = Object.keys(D.klaster);
   const kWarna = { Saintek: "#1f5fa8", Soshum: "#b86226", Agro: "#1f7a5a", Medika: "#c8203f" };
   const kIntro = {
-    Saintek: "Sampah, air, penerangan jalan, kesiapsiagaan, dan data desa yang bisa terus dipakai.",
+    Saintek: "Teknologi tepat guna dan data untuk desa yang lebih tertata.",
     Soshum: "Usaha warga, literasi, dan kesiapan kerja generasi muda.",
-    Agro: "Ternak sehat, limbah jadi berguna, dan kelapa bernilai tambah.",
-    Medika: "Skrining, edukasi obat dan gizi, serta kesehatan remaja."
+    Agro: "Hasil tani dan limbah desa yang bernilai tambah.",
+    Medika: "Keluarga sehat lewat skrining dan kebiasaan hidup bersih."
   };
   const cardHTML = p => {
     const i = D.program.indexOf(p);
@@ -185,13 +185,13 @@
       <span class="h">${esc(p.kode)}</span><span class="nm">${esc(p.nama)}</span><span class="tx">${esc(p.teks)}</span>
       <span class="sdgs">${p.sdg.map(n => `<img class="sdg-i" src="assets/img/sdg/${n}.webp" alt="SDG ${n}" loading="lazy">`).join("")}</span><span class="more"><i class="play">▶</i> Coba prototipe & detail</span></button>`;
   };
-  $("#kTabs").innerHTML = K.map((k, i) => `<button class="ktab" role="tab" data-k="${k}" style="--k:${kWarna[k]}" aria-selected="${i === 0}"><b>${esc(k)}</b><small>${D.program.filter(p => p.klaster === k).length} program</small></button>`).join("");
+  $("#kTabs").innerHTML = K.map((k, i) => `<button class="ktab" role="tab" data-k="${k}" style="--k:${kWarna[k]}" aria-selected="${i === 0}"><b>${esc(k)}</b><small>${D.totalProgram?.[k] || D.program.filter(p => p.klaster === k).length} program</small></button>`).join("");
   const showK = k => {
     $$(".ktab").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
     const list = D.program.filter(p => p.klaster === k), feat = list.filter(p => p.unggulan), rest = list.filter(p => !p.unggulan);
     const panel = $("#kPanel"); panel.style.setProperty("--k", kWarna[k]); panel.dataset.k = k;
-    panel.innerHTML = `<div class="kintro fade" style="--band:url(/assets/img/fig/band-${k.toLowerCase()}.webp)"><div><h3>${esc(D.klaster[k])}</h3><p>${esc(kIntro[k])}</p></div><span class="kcount"><b>${list.length}</b> program</span></div>
-      <div class="feat fade">${feat.map(cardHTML).join("")}</div>
+    panel.innerHTML = `<div class="kintro fade" style="--band:url(/assets/img/fig/band-${k.toLowerCase()}.webp)"><div><h3>${esc(D.klaster[k])}</h3><p>${esc(kIntro[k])}</p></div><span class="kcount"><b>${D.totalProgram?.[k] || list.length}</b> program</span></div>
+      <div class="feat fade">${feat.map(cardHTML).join("")}${(() => { const n = (D.totalProgram?.[k] || list.length) - list.length; return n > 0 ? `<a class="card more-card" href="#mitra" style="--k:${kWarna[k]}"><span class="mc-n">+${n}</span><b>program kerja lainnya</b><span class="mc-t">di klaster ${esc(k)}. Rinciannya kami bagikan langsung kepada mitra dan pemerintah desa.</span><span class="more">Lihat cara bermitra →</span></a>` : ""; })()}</div>
       ${rest.length ? `<div class="others"><p>Program lain di klaster ${esc(k)}</p><div class="chips">${rest.map(p => `<button class="chip" data-i="${D.program.indexOf(p)}" style="--k:${kWarna[k]}">${esc(p.kode)}</button>`).join("")}</div></div>` : ""}`;
   };
   $("#kTabs").addEventListener("click", e => { const b = e.target.closest(".ktab"); if (b) showK(b.dataset.k); });

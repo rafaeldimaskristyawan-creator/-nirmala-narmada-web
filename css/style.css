@@ -999,3 +999,12 @@ h2{font-size:clamp(34px,4.4vw,58px);line-height:1.04}
   .strip-in{gap:8px}
 }
 body.lock .totop{display:none}
+@media(min-width:701px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pd-status .pill{flex:none;overflow:visible}
+.more-card{display:flex;flex-direction:column;justify-content:center;gap:6px;text-decoration:none;color:#fff;background:linear-gradient(150deg,var(--k),color-mix(in srgb,var(--k) 55%,#000));border:0;position:relative;overflow:hidden;min-height:240px}
+.more-card::after{content:"";position:absolute;inset:0;background:url(../assets/img/songket.webp) center/260px;opacity:.12;pointer-events:none}
+.more-card .mc-n{font-family:var(--display);font-size:clamp(56px,6vw,80px);line-height:1;color:var(--kuning);animation:float 4s ease-in-out infinite}
+.more-card b{font-size:20px}
+.more-card .mc-t{color:rgba(255,255,255,.85);font-size:14.5px;max-width:32ch}
+.more-card .more{color:#fff!important;margin-top:8px}
+@media(min-width:1001px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
