@@ -55,3 +55,8 @@ lalu buka http://localhost:3000.
 - Demo "Coba sendiri" diatur di `js/program.js` bagian `DEMOS` (kunci = kode program). Program tanpa demo otomatis menampilkan alur kegiatan.
 - Foto, ilustrasi, lambang paket diambil dari Figma tim: `assets/img/fig/`. Ikon SDGs: `assets/img/sdg/`.
 - Paket sponsor mengikuti proposal final (Diamond Rp84.000.000+).
+
+## Catatan v6
+- Semua 30 program punya prototipe interaktif di halaman programnya (`js/program.js`, objek `DEMOS`).
+- Animasi tambahan ada di `js/motion.js` (muncul saat digulir, angka berjalan, ornamen melayang, kartu miring, pita SDGs).
+- Proposal dikompres jadi 12 MB dan disimpan di `assets/proposal-nirmala-narmada-2027.pdf`, jadi tombol unduh langsung mengunduh. Ganti file itu kalau proposal diperbarui (nama file sama).

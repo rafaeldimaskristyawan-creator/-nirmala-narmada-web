@@ -24,12 +24,12 @@ window.NN = {
     instagram: { handle: "@nirmala.narmada", url: "https://www.instagram.com/nirmala.narmada/" },
     tiktok: { handle: "@nirmala.narmada", url: "https://www.tiktok.com/@nirmala.narmada" },
     humas: { nama: "Stefy", telp: "+62 813-2993-7189", wa: "https://wa.me/6281329937189" },
-    sponsor: { nama: "Shallom Gracia Natali Anantya", peran: "Divisi Sponsorship", email: "shallomgracianatalianantya@mail.ugm.ac.id" },
+    sponsor: { nama: "Shallom Gracia Natali Anantya", peran: "Divisi Sponsorship", email: "shallomgracianatalianantya@mail.ugm.ac.id", telp: "+62 858-6055-0566", wa: "https://wa.me/6285860550566" },
     proposal: {
       judul: "Proposal Sponsorship Nirmala Narmada 2027",
       lihat: "https://drive.google.com/file/d/1YWB4Kv33kVoV90DTqS7Biv-Q3MYEpLkK/view",
-      unduh: "https://drive.usercontent.google.com/download?id=1YWB4Kv33kVoV90DTqS7Biv-Q3MYEpLkK&export=download&confirm=t",
-      ukuran: "PDF · ±155 MB"
+      unduh: "assets/proposal-nirmala-narmada-2027.pdf",
+      ukuran: "PDF · 12 MB · 41 halaman"
     },
     kecamatan: [
       ["10–11 km", "di timur Kota Mataram"],

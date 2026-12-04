@@ -183,7 +183,7 @@
     return `<button class="card" data-k="${esc(p.klaster)}" data-i="${i}" >
       <span class="row"><span class="kl">${esc(p.klaster)}${p.lintas.length ? " + lintas klaster" : ""}</span><span class="desa-chip">${esc(p.desa)}</span></span>
       <span class="h">${esc(p.kode)}</span><span class="nm">${esc(p.nama)}</span><span class="tx">${esc(p.teks)}</span>
-      <span class="sdgs">${p.sdg.map(n => `<img class="sdg-i" src="assets/img/sdg/${n}.webp" alt="SDG ${n}" loading="lazy">`).join("")}</span><span class="more">Buka halaman program →</span></button>`;
+      <span class="sdgs">${p.sdg.map(n => `<img class="sdg-i" src="assets/img/sdg/${n}.webp" alt="SDG ${n}" loading="lazy">`).join("")}</span><span class="more"><i class="play">▶</i> Coba prototipe & detail</span></button>`;
   };
   $("#kTabs").innerHTML = K.map((k, i) => `<button class="ktab" role="tab" data-k="${k}" style="--k:${kWarna[k]}" aria-selected="${i === 0}"><b>${esc(k)}</b><small>${D.program.filter(p => p.klaster === k).length} program</small></button>`).join("");
   const showK = k => {
@@ -266,7 +266,7 @@
 
   /* ---------- Tim ---------- */
   const T = D.tim;
-  $("#timSub").textContent = `${T.length} anggota sudah bergabung dari target sekitar ${D.targetAnggota} orang, berasal dari ${new Set(T.map(m => m.fak)).size} fakultas berbeda. Foto yang belum ada akan menyusul.`;
+  $("#timSub").textContent = `${T.length} mahasiswa dari ${new Set(T.map(m => m.fak)).size} fakultas Universitas Gadjah Mada, siap turun ke Desa Keru dan Desa Mekarsari bersama Dosen Pembimbing Lapangan.`;
   const dp = D.dpl;
   const dTabs = { profil: `<p>${esc(dp.bio)}</p>`, fokus: `<div class="tags">${dp.fokus.map(f => `<span>${esc(f)}</span>`).join("")}</div>`,
     pengabdian: `<div class="pg">${dp.pengabdian.map(x => `<div><b>${esc(x.judul)}</b>${esc(x.teks)}</div>`).join("")}</div>`, relevansi: `<p>${esc(dp.relevansi)}</p>` };
@@ -282,7 +282,7 @@
   });
   $("#tTabs").innerHTML = ["Semua", ...K].map((k, i) =>
     `<button role="tab" aria-selected="${i === 0}" data-k="${k}">${esc(k)} <small>${k === "Semua" ? T.length : T.filter(m => m.klaster === k).length}</small></button>`).join("");
-  const ghosts = Math.max(0, D.targetAnggota - T.length);
+  const ghosts = 0;
   $("#team").innerHTML = T.map(m => `
     <figure class="mem rv" data-k="${esc(m.klaster)}" style="margin:0;--k:${({Saintek:"#1f5fa8",Soshum:"#b86226",Agro:"#1f7a5a",Medika:"#c8203f"})[m.klaster]}" tabindex="0">
       <div class="ph">${m.foto ? `<img src="${esc(m.foto)}" alt="Foto ${esc(m.nama)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span class="ini" aria-hidden="true">${esc(initials(m.nama))}</span><span class="div">${esc(m.divisi)}</span><span class="back"><b>${esc(m.divisi)}</b><span>${esc(m.fak)}</span><span>Klaster ${esc(m.klaster)}</span></span></div>
@@ -326,8 +326,8 @@
     const p = M.paket[i];
     $$("#tierTabs button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
     const from = parseInt($("#tierVal").dataset.v || "0"), t0 = performance.now();
-    const step = now => { const k = Math.min(1, (now - t0) / 600); $("#tierVal").textContent = rp(Math.round(from + (p.nilai - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
-    $("#tierVal").dataset.v = p.nilai; $("#tierPlus").hidden = !p.plus; $("#tierEmb").src = `assets/img/fig/tier-${p.nama.toLowerCase()}.png`; reduce ? $("#tierVal").textContent = rp(p.nilai) : requestAnimationFrame(step);
+    const step = now => { const k = Math.min(1, (now - t0) / 600); $("#tierVal").textContent = rp(Math.round(from + (p.nilai - from) * (1 - Math.pow(1 - k, 3)))) + (p.plus ? "+" : ""); if (k < 1) requestAnimationFrame(step); };
+    $("#tierVal").dataset.v = p.nilai; $("#tierVal").dataset.plus = p.plus ? "1" : ""; $("#tierEmb").src = `assets/img/fig/tier-${p.nama.toLowerCase()}.png`; reduce ? $("#tierVal").textContent = rp(p.nilai) + (p.plus ? "+" : "") : requestAnimationFrame(step);
     const tot = p.alokasi.reduce((a, b) => a + b, 0);
     $("#allocBar").innerHTML = p.alokasi.map((v, k) => `<i style="width:${v / tot * 100}%;background:${aWarna[k]}"></i>`).join("");
     $("#alloc").innerHTML = p.alokasi.map((v, k) => `<li><i style="background:${aWarna[k]}"></i><span>${aNama[k]}<small>${esc(p.guna?.[k] || "")}</small></span><span>${rp(v)}</span></li>`).join("");
@@ -339,10 +339,12 @@
   $("#flow").innerHTML = M.langkah.map(x => `<li><b>${esc(x.judul)}</b>${esc(x.teks)}</li>`).join("");
   const P = D.unit.proposal, S = D.unit.sponsor;
   $("#pDownload").href = P.unduh; $("#pView").href = P.lihat; $("#pSize").textContent = P.judul + " · " + P.ukuran;
-  $("#pDownload").addEventListener("click", () => toast("Unduhan dimulai. File cukup besar, mohon tunggu."));
+  $("#pDownload").setAttribute("download", "Proposal Sponsorship Nirmala Narmada 2027.pdf");
+  $("#pDownload").addEventListener("click", () => toast("Proposal sedang diunduh (12 MB)."));
   $("#narahubung").innerHTML = `<p class="nh-t">Narahubung sponsorship</p>
     <div class="nh-card"><span class="nh-av">${(() => { const m = D.tim.find(t => t.nama === S.nama); return m?.drive ? `<img src="${D.drive ? D.drive(m.drive) : "https://lh3.googleusercontent.com/d/" + m.drive + "=w300"}" alt="Foto ${esc(S.nama)}" referrerpolicy="no-referrer" onerror="this.replaceWith('SG')">` : "SG"; })()}</span><div><b>${esc(S.nama)}</b><span>${esc(S.peran)}</span></div></div>
     <button class="nh-row" id="cpS" type="button">${svg("mail")}<span><small>Surel narahubung</small>${esc(S.email)}</span><em>Salin</em></button>
+    <a class="nh-row wa" href="${esc(S.wa)}" target="_blank" rel="noopener">${svg("wa")}<span><small>WhatsApp narahubung</small>${esc(S.telp)}</span><em>Chat</em></a>
     <button class="nh-row" id="cpT" type="button">${svg("mail")}<span><small>Surel tim</small>${esc(u.email)}</span><em>Salin</em></button>
     <a class="nh-mail" href="${gmail(S.email, "Kerja sama sponsorship Nirmala Narmada 2027", u.email)}" target="_blank" rel="noopener">Tulis surel di Gmail →</a>`;
   $("#cpS").onclick = () => copy(S.email, "Surel narahubung");
