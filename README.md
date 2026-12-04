@@ -65,3 +65,7 @@ lalu buka http://localhost:3000.
 - Situs hanya menampilkan 2 program per klaster (8 program). Daftar lengkap 30 program TIDAK ada di situs; arsipnya disimpan terpisah (di luar folder situs).
 - Indikator dan cara monitoring tidak ditampilkan lagi. Gambar halaman proposal per klaster dihapus dari situs.
 - Ganti program yang tampil: tambah atau hapus entri di `program` pada `js/data.js`, lalu sesuaikan `DEMOS` di `js/program.js`.
+
+## Catatan v9
+- DPL: ringkasan pengabdian di Lombok (hanya garis besar, tanpa anggaran/rincian) di `dpl.pengabdian` pada `js/data.js`.
+- Interaksi tambahan di `js/fun.js`: gelembung angka di beranda, pop-up "Tahukah kamu?" (isi di array `facts`), konfeti saat lambang diklik dan paket dipilih, stiker per bagian, riak tombol, kilau kursor.

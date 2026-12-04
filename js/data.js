@@ -57,11 +57,10 @@ window.NN = {
     bio: "Dosen Fakultas Peternakan UGM dengan keahlian nutrisi dan makanan ternak (Animal Nutrition and Feed Science). Penelitiannya berfokus pada peningkatan kualitas nutrisi, efisiensi pakan, dan pemanfaatan bahan baku lokal untuk produktivitas ternak.",
     fokus: ["Pakan alternatif", "Bahan alami sebagai imbuhan pakan", "Efisiensi nutrisi unggas", "Kemandirian pakan berbasis potensi lokal"],
     pengabdian: [
+      { judul: "Peternakan unggas di Lombok", lombok: true, teks: "Mendampingi peternak ayam KUB di Lombok Tengah menuju standar kesejahteraan hewan internasional, agar produk unggas lokal lebih bernilai dan berdaya saing." },
       { judul: "Swasembada pakan di Kabupaten Sleman", teks: "Memimpin program pemanfaatan limbah peternakan sebagai pupuk untuk menjamin ketersediaan hijauan pakan ternak." }
-      // Tambahkan penelitian atau pengabdian di Lombok di sini, contoh:
-      // { judul: "Judul penelitian di Lombok", teks: "Ringkasan satu kalimat." }
     ],
-    relevansi: "Keahlian beliau sejalan dengan arah program di Narmada: penguatan peternakan, pakan dari limbah pertanian, serta integrasi pertanian dan peternakan untuk kemandirian ekonomi desa."
+    relevansi: "Beliau sudah berpengalaman mendampingi peternak di Pulau Lombok. Keahlian beliau sejalan dengan arah program di Narmada: penguatan peternakan, pakan dari limbah pertanian, serta integrasi pertanian dan peternakan untuk kemandirian ekonomi desa."
   },
 
   // Tiga simpul rantai nilai: hulu, olahan, pasar

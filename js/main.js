@@ -269,14 +269,15 @@
   $("#timSub").textContent = `${T.length} mahasiswa dari ${new Set(T.map(m => m.fak)).size} fakultas Universitas Gadjah Mada, siap turun ke Desa Keru dan Desa Mekarsari bersama Dosen Pembimbing Lapangan.`;
   const dp = D.dpl;
   const dTabs = { profil: `<p>${esc(dp.bio)}</p>`, fokus: `<div class="tags">${dp.fokus.map(f => `<span>${esc(f)}</span>`).join("")}</div>`,
-    pengabdian: `<div class="pg">${dp.pengabdian.map(x => `<div><b>${esc(x.judul)}</b>${esc(x.teks)}</div>`).join("")}</div>`, relevansi: `<p>${esc(dp.relevansi)}</p>` };
+    pengabdian: `<div class="pg">${dp.pengabdian.map(x => `<div class="${x.lombok ? "lmb" : ""}">${x.lombok ? `<span class="lmb-tag">📍 Lombok</span>` : ""}<b>${esc(x.judul)}</b>${esc(x.teks)}</div>`).join("")}</div>`, relevansi: `<p>${esc(dp.relevansi)}</p>` };
   const dLabel = { profil: "Profil", fokus: "Fokus riset", pengabdian: "Pengabdian", relevansi: "Untuk Narmada" };
   $("#dpl").innerHTML = `<span class="av">${dp.foto ? `<img src="${esc(dp.foto)}" alt="Foto ${esc(dp.nama)}" referrerpolicy="no-referrer" onerror="this.replaceWith('AP')">` : "AP"}</span>
-    <div><small>${esc(dp.peran)}</small><b>${esc(dp.nama)}</b><span>${esc(dp.asal)}</span>
+    <div><small>${esc(dp.peran)}</small><b>${esc(dp.nama)}</b><span>${esc(dp.asal)}</span>${dp.pengabdian.some(x => x.lombok) ? `<button class="lmb-badge" data-t="pengabdian">📍 Berpengalaman mendampingi peternak di Lombok</button>` : ""}
     <div class="dtabs" role="group" aria-label="Tentang DPL">${Object.keys(dTabs).map((k, i) => `<button aria-pressed="${i === 0}" data-t="${k}">${dLabel[k]}</button>`).join("")}</div>
     <div class="dbody" id="dBodyDpl">${dTabs.profil}</div></div>`;
   $("#dpl").addEventListener("click", e => {
-    const b = e.target.closest(".dtabs button"); if (!b) return;
+    let b = e.target.closest(".dtabs button, .lmb-badge"); if (!b) return;
+    if (b.classList.contains("lmb-badge")) b = $(`.dtabs button[data-t="${b.dataset.t}"]`);
     $$(".dtabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
     $("#dBodyDpl").innerHTML = `<div class="fade">${dTabs[b.dataset.t]}</div>`;
   });
